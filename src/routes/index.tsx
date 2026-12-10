@@ -1,15 +1,13 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { useEffect } from 'react'
+import { createFileRoute } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { toast } from "sonner";
 
-import { toast } from 'sonner'
-
-export const Route = createFileRoute('/')({ component: Home })
+export const Route = createFileRoute("/")({ component: Home });
 
 function Home() {
-
   useEffect(() => {
-    toast('Toast event')
-  }, [])
+    toast("Toast event");
+  }, []);
 
   return (
     <div className="p-8">
@@ -18,5 +16,5 @@ function Home() {
         Edit <code>src/routes/index.tsx</code> to get started.
       </p>
     </div>
-  )
+  );
 }
