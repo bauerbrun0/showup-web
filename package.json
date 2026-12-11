@@ -18,6 +18,8 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
+    "@dicebear/core": "^11.2.0",
+    "@dicebear/styles": "^11.2.0",
     "@fontsource-variable/geist": "^5.3.1",
     "@tailwindcss/vite": "^4.1.18",
     "@tanstack/react-devtools": "0.10.15",
@@ -28,6 +30,7 @@
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "lucide-react": "^1.89.0",
+    "motion": "^15.0.2",
     "next-themes": "^0.4.6",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
