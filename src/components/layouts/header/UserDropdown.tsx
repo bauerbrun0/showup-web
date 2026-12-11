@@ -28,7 +28,7 @@ export function UserDropdown() {
       <DropdownMenuContent align="end" className="w-36">
         <DropdownMenuGroup>
           <DropdownMenuItem>
-            <Link className="flex w-full items-center gap-1.5" to="/">
+            <Link className="flex w-full items-center gap-2" to="/">
               <UserIcon />
               Profile
             </Link>
