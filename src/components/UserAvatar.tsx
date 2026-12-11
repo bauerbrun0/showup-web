@@ -5,12 +5,12 @@ import { useMemo } from "react";
 const style = new Style(definition);
 
 interface Props {
-  seed?: string;
+  seed: string;
   size?: number;
   animation?: boolean;
 }
 
-export default function UserAvatar({ seed = "Bob", size = 128, animation = true }: Props) {
+export function UserAvatar({ seed, size = 128, animation = false }: Props) {
   const avatar = useMemo(() => {
     return new Avatar(style, {
       seed,

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { CalendarCheckIcon } from "@/components/ui/calendar-check";
 import { Separator } from "@/components/ui/separator";
+import { useSidebar } from "@/components/ui/sidebar";
 
 import { NavigationMenu } from "./NavigationMenu";
 import { UserDropdown } from "./UserDropdown";
@@ -13,11 +14,18 @@ export function Header() {
   const [user] = useState(true);
   const [onLoginPage] = useState(false);
 
+  const { toggleSidebar } = useSidebar();
+
   return (
     <header>
       <div className="container mx-auto flex items-center justify-between gap-6 px-4 py-3">
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="icon-lg" className="flex items-center sm:hidden">
+          <Button
+            variant="outline"
+            size="icon-lg"
+            className="flex items-center sm:hidden"
+            onClick={toggleSidebar}
+          >
             <PanelLeftIcon />
           </Button>
           <CalendarCheckIcon size={25} />

@@ -1,4 +1,8 @@
+import { SidebarProvider } from "@/components/ui/sidebar";
+import { TooltipProvider } from "@/components/ui/tooltip";
+
 import { Header } from "./header/Header";
+import { AppSidebar } from "./sidebar/AppSidebar";
 
 interface Props {
   children: React.ReactNode;
@@ -6,9 +10,14 @@ interface Props {
 
 export function AppLayout({ children }: Props) {
   return (
-    <div>
-      <Header />
-      <main>{children}</main>
-    </div>
+    <TooltipProvider>
+      <SidebarProvider defaultOpen={false}>
+        <AppSidebar />
+        <div className="w-full">
+          <Header />
+          <main>{children}</main>
+        </div>
+      </SidebarProvider>
+    </TooltipProvider>
   );
 }

@@ -9,7 +9,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import UserAvatar from "@/components/UserAvatar";
+import { UserAvatar } from "@/components/UserAvatar";
 
 export function UserDropdown() {
   return (
@@ -21,7 +21,7 @@ export function UserDropdown() {
             size="icon"
             className="h-9 w-9 cursor-pointer overflow-hidden rounded-full"
           >
-            <UserAvatar seed="admin" />
+            <UserAvatar seed="admin" animation={true} />
           </Button>
         }
       />
