@@ -5,6 +5,7 @@ import { useState } from "react";
 import { m } from "#/paraglide/messages";
 import { Button } from "@/components/ui/button";
 import { CalendarCheckIcon } from "@/components/ui/calendar-check";
+import { ModeToggle } from "@/components/ui/mode-toggle";
 import { Separator } from "@/components/ui/separator";
 import { useSidebar } from "@/components/ui/sidebar";
 
@@ -37,6 +38,7 @@ export function Header() {
           <NavigationMenu />
         </div>
         <div className="flex items-center gap-2">
+          <ModeToggle />
           <LanguageSelect />
           {user && <UserDropdown />}
           {!user && !onLoginPage && (
