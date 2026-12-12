@@ -1,5 +1,6 @@
 import { Moon, Sun } from "lucide-react";
 
+import { m } from "#/paraglide/messages";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -24,9 +25,9 @@ export function ModeToggle() {
         }
       />
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={() => setTheme("light")}>Light</DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme("dark")}>Dark</DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme("system")}>System</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setTheme("light")}>{m.theme_light()}</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setTheme("dark")}>{m.theme_dark()}</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setTheme("system")}>{m.theme_system()}</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
