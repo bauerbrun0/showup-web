@@ -2,11 +2,13 @@ import { Link } from "@tanstack/react-router";
 import { PanelLeftIcon } from "lucide-react";
 import { useState } from "react";
 
+import { m } from "#/paraglide/messages";
 import { Button } from "@/components/ui/button";
 import { CalendarCheckIcon } from "@/components/ui/calendar-check";
 import { Separator } from "@/components/ui/separator";
 import { useSidebar } from "@/components/ui/sidebar";
 
+import { LanguageSelect } from "./LanguageSelect";
 import { NavigationMenu } from "./NavigationMenu";
 import { UserDropdown } from "./UserDropdown";
 
@@ -34,16 +36,17 @@ export function Header() {
         <div className="hidden w-full sm:block">
           <NavigationMenu />
         </div>
-        <div>
+        <div className="flex items-center gap-2">
+          <LanguageSelect />
           {user && <UserDropdown />}
           {!user && !onLoginPage && (
             <Link to="/">
-              <Button className="cursor-pointer">Log in</Button>
+              <Button className="cursor-pointer">{m.auth_login()}</Button>
             </Link>
           )}
           {!user && onLoginPage && (
             <Link to="/">
-              <Button className="cursor-pointer">Register</Button>
+              <Button className="cursor-pointer">{m.auth_register()}</Button>
             </Link>
           )}
         </div>

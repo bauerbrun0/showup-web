@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 
+import { m } from "#/paraglide/messages";
 import {
   Sidebar,
   SidebarContent,
@@ -23,12 +24,12 @@ export function AppSidebar() {
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton onClick={toggleSidebar} render={<Link to="/" />} isActive>
-                Events
+                {m.navigation_events()}
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton onClick={toggleSidebar} render={<Link to="/" />}>
-                Bookings
+                {m.navigation_bookings()}
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>

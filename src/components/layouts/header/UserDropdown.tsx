@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { LogOutIcon, UserIcon } from "lucide-react";
 
+import { m } from "#/paraglide/messages";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -30,7 +31,7 @@ export function UserDropdown() {
           <DropdownMenuItem>
             <Link className="flex w-full items-center gap-2" to="/">
               <UserIcon />
-              Profile
+              {m.navigation_profile()}
             </Link>
           </DropdownMenuItem>
           <DropdownMenuItem
@@ -39,7 +40,7 @@ export function UserDropdown() {
             onClick={() => console.log("Log out clicked")}
           >
             <LogOutIcon />
-            Log out
+            {m.auth_logout()}
           </DropdownMenuItem>
         </DropdownMenuGroup>
       </DropdownMenuContent>

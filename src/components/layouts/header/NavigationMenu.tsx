@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 
+import { m } from "#/paraglide/messages";
 import {
   NavigationMenu as ShadcnNavigationMenu,
   NavigationMenuItem,
@@ -19,13 +20,13 @@ export function NavigationMenu({ className }: Props) {
         <NavigationMenuItem>
           <NavigationMenuLink
             className={navigationMenuTriggerStyle()}
-            render={<Link to="/">Events</Link>}
+            render={<Link to="/">{m.navigation_events()}</Link>}
           />
         </NavigationMenuItem>
         <NavigationMenuItem>
           <NavigationMenuLink
             className={navigationMenuTriggerStyle()}
-            render={<Link to="/">Bookings</Link>}
+            render={<Link to="/">{m.navigation_bookings()}</Link>}
           />
         </NavigationMenuItem>
       </NavigationMenuList>
