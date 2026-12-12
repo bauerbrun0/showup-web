@@ -17,7 +17,7 @@ export function AppLayout({ children }: Props) {
           <AppSidebar />
           <div className="w-full">
             <Header />
-            <main>{children}</main>
+            <main className="container mx-auto px-4 py-3">{children}</main>
           </div>
         </SidebarProvider>
       </TooltipProvider>
