@@ -15,5 +15,7 @@
 
   "theme_dark": "Sötét",
   "theme_light": "Világos",
-  "theme_system": "Rendszer"
+  "theme_system": "Rendszer",
+
+  "server_connection_failed": "Nem sikerült kapcsolódni a szerverhez."
 }
