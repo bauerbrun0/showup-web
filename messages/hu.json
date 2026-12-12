@@ -1,0 +1,15 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+
+  "navigation_events": "Események",
+  "navigation_bookings": "Foglalások",
+  "navigation_profile": "Profil",
+
+  "auth_register": "Regisztráció",
+  "auth_login": "Bejelentkezés",
+  "auth_logout": "Kijelentkezés",
+
+  "lang_select": "Válasz nyelvet",
+  "lang_en": "English",
+  "lang_hu": "Magyar"
+}

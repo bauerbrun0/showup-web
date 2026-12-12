@@ -1,0 +1,15 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+
+  "navigation_events": "Events",
+  "navigation_bookings": "Bookings",
+  "navigation_profile": "Profile",
+
+  "auth_register": "Register",
+  "auth_login": "Log in",
+  "auth_logout": "Log out",
+
+  "lang_select": "Select Language",
+  "lang_en": "English",
+  "lang_hu": "Magyar"
+}
