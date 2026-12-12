@@ -15,5 +15,7 @@
 
   "theme_dark": "Dark",
   "theme_light": "Light",
-  "theme_system": "System"
+  "theme_system": "System",
+
+  "server_connection_failed": "Unable to reach the server."
 }

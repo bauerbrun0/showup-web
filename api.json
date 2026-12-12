@@ -1,0 +1,37 @@
+{
+  "openapi": "3.1.2",
+  "info": {
+    "title": "ShowUp API",
+    "version": "0.0.1"
+  },
+  "servers": [
+    {
+      "url": "http:\/\/localhost:8000\/api"
+    }
+  ],
+  "paths": {
+    "\/health": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application\/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "health": {
+                      "type": "string",
+                      "const": "ok"
+                    }
+                  },
+                  "required": ["health"]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
