@@ -1,8 +1,8 @@
+import { Trans } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
 import { PanelLeftIcon } from "lucide-react";
 import { useState } from "react";
 
-import { m } from "#/paraglide/messages";
 import { Button } from "@/components/ui/button";
 import { CalendarCheckIcon } from "@/components/ui/calendar-check";
 import { ModeToggle } from "@/components/ui/mode-toggle";
@@ -43,12 +43,16 @@ export function Header() {
           {user && <UserDropdown />}
           {!user && !onLoginPage && (
             <Link to="/">
-              <Button className="cursor-pointer">{m.auth_login()}</Button>
+              <Button className="cursor-pointer">
+                <Trans>Log in</Trans>
+              </Button>
             </Link>
           )}
           {!user && onLoginPage && (
             <Link to="/">
-              <Button className="cursor-pointer">{m.auth_register()}</Button>
+              <Button className="cursor-pointer">
+                <Trans>Register</Trans>
+              </Button>
             </Link>
           )}
         </div>

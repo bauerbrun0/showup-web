@@ -1,6 +1,6 @@
+import { Trans } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
 
-import { m } from "#/paraglide/messages";
 import {
   Sidebar,
   SidebarContent,
@@ -24,12 +24,12 @@ export function AppSidebar() {
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton onClick={toggleSidebar} render={<Link to="/" />} isActive>
-                {m.navigation_events()}
+                <Trans>Events</Trans>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton onClick={toggleSidebar} render={<Link to="/" />}>
-                {m.navigation_bookings()}
+                <Trans>Bookings</Trans>
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
