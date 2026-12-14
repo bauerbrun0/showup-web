@@ -1,8 +1,10 @@
+import { Trans } from "@lingui/react/macro";
+import { useAtom } from "@tanstack/react-store";
 import { cn } from "cn";
-import { useEffect, useState } from "react";
 
-import { m } from "#/paraglide/messages";
-import { getLocale, type Locale, setLocale } from "#/paraglide/runtime";
+import type { Locale } from "#/i18n/types";
+
+import { appAtoms } from "#/stores/app";
 import {
   Select,
   SelectContent,
@@ -18,29 +20,27 @@ const localeFlags: Record<Locale, string> = {
   hu: "hu",
 };
 
+const languages: { label: string; value: Locale }[] = [
+  { label: "English", value: "en" },
+  { label: "Magyar", value: "hu" },
+];
+
 export function LanguageSelect() {
-  const languages: { label: string; value: Locale }[] = [
-    { label: m.lang_en(), value: "en" },
-    { label: m.lang_hu(), value: "hu" },
-  ];
-
-  const [value, setValue] = useState<Locale>(getLocale());
-
-  useEffect(() => {
-    setLocale(value);
-  }, [value]);
+  const [locale, setLocale] = useAtom(appAtoms.locale);
 
   return (
-    <Select items={languages} value={value} onValueChange={(locale) => locale && setValue(locale)}>
+    <Select items={languages} value={locale} onValueChange={(value) => value && setLocale(value)}>
       <SelectTrigger className="w-full max-w-48">
-        <span className={cn("fi", `fi-${localeFlags[value]}`)} />
+        <span className={cn("fi", `fi-${localeFlags[locale]}`)} />
         <span className="hidden sm:block">
           <SelectValue />
         </span>
       </SelectTrigger>
       <SelectContent alignItemWithTrigger={false}>
         <SelectGroup>
-          <SelectLabel>{m.lang_select()}</SelectLabel>
+          <SelectLabel>
+            <Trans>Select Language</Trans>
+          </SelectLabel>
           {languages.map((language) => (
             <SelectItem key={language.value} value={language.value}>
               <span className={cn("fi", `fi-${localeFlags[language.value]}`)} />

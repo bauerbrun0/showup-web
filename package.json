@@ -15,8 +15,8 @@
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "prepare": "husky",
-    "check:i18n": "inlang check --project ./project.inlang",
-    "lint:i18n": "oxlint --config ./.oxlintrc.paraglide.json ."
+    "i18n:extract": "lingui extract",
+    "i18n:compile": "lingui compile --typescript"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -24,11 +24,14 @@
     "@dicebear/styles": "^11.2.0",
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource-variable/inter": "^5.3.1",
+    "@lingui/core": "^6.13.0",
+    "@lingui/react": "^6.13.0",
     "@tailwindcss/vite": "^4.1.18",
     "@tanstack/react-devtools": "0.10.15",
     "@tanstack/react-query": "^5.108.7",
     "@tanstack/react-router": "1.171.0",
     "@tanstack/react-router-devtools": "1.167.5",
+    "@tanstack/react-store": "^0.11.4",
     "@tanstack/react-table": "^9.3.1",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
@@ -48,9 +51,8 @@
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
-    "@generaltranslation/paraglide-js": "^0.3.2",
-    "@inlang/cli": "^3.8.0",
-    "@inlang/paraglide-js": "^3.5.1",
+    "@lingui/cli": "^6.13.0",
+    "@lingui/vite-plugin": "^6.13.0",
     "@tanstack/devtools-vite": "0.8.7",
     "@tanstack/router-cli": "^1.132.0",
     "@tanstack/router-plugin": "1.170.1",

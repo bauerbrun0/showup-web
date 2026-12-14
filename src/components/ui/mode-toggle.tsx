@@ -1,6 +1,6 @@
+import { Trans } from "@lingui/react/macro";
 import { Moon, Sun } from "lucide-react";
 
-import { m } from "#/paraglide/messages";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -25,9 +25,15 @@ export function ModeToggle() {
         }
       />
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={() => setTheme("light")}>{m.theme_light()}</DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme("dark")}>{m.theme_dark()}</DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme("system")}>{m.theme_system()}</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setTheme("light")}>
+          <Trans>Light</Trans>
+        </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setTheme("dark")}>
+          <Trans>Dark</Trans>
+        </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setTheme("system")}>
+          <Trans>System</Trans>
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
