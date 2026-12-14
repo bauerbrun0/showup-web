@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { toast } from "sonner";
 
-import { getHealth } from "#/api";
+import { getHealth } from "#/api/requests/health";
 import { m } from "#/paraglide/messages";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { ThemeProvider } from "@/components/ui/theme-provider";
