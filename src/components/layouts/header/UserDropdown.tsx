@@ -7,8 +7,6 @@ import { toast } from "sonner";
 
 import type { User } from "@/api/schemas/user";
 
-import { logoutUser } from "#/features/logout/logoutUser";
-import { showUnexpectedErrorToast } from "#/lib/toast";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -18,6 +16,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { UserAvatar } from "@/components/UserAvatar";
+import { logoutUser } from "@/features/logout/logoutUser";
+import { showUnexpectedErrorToast } from "@/lib/toast";
 import { appAtoms } from "@/stores/app";
 
 export function UserDropdown() {

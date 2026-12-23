@@ -1,4 +1,4 @@
-import { appAtoms } from "#/stores/app";
+import { appAtoms } from "@/stores/app";
 
 import { logout } from "./request";
 

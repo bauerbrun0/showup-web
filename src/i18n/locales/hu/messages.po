@@ -82,7 +82,7 @@ msgstr "Válassz nyelvet"
 msgid "System"
 msgstr "Rendszer"
 
-#: src/routes/__root.tsx:23
+#: src/lib/initializeApp.ts:18
 msgid "Unable to reach the server."
 msgstr "Nem sikerült kapcsolódni a szerverhez."
 
