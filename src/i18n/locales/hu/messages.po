@@ -53,7 +53,7 @@ msgstr "Világos"
 msgid "Log in"
 msgstr "Bejelentkezés"
 
-#: src/components/layouts/header/UserDropdown.tsx:49
+#: src/components/layouts/header/UserDropdown.tsx:58
 msgid "Log out"
 msgstr "Kijelentkezés"
 
@@ -66,7 +66,7 @@ msgstr "Jelszó"
 msgid "password_required"
 msgstr "Jelszó megadása kötelező."
 
-#: src/components/layouts/header/UserDropdown.tsx:40
+#: src/components/layouts/header/UserDropdown.tsx:53
 msgid "Profile"
 msgstr "Profil"
 
@@ -94,3 +94,7 @@ msgstr "Üdv újra, {0}!"
 #: src/features/login/components/LoginForm.tsx:111
 msgid "Wrong credentials."
 msgstr "Hibás e-mail cím vagy jelszó."
+
+#: src/components/layouts/header/UserDropdown.tsx:29
+msgid "You've successfully logged out!"
+msgstr "Sikeres kijelentkezés."

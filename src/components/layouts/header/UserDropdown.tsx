@@ -1,10 +1,14 @@
+import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
 import { useSelector } from "@tanstack/react-store";
 import { LogOutIcon, UserIcon } from "lucide-react";
+import { toast } from "sonner";
 
 import type { User } from "@/api/schemas/user";
 
+import { logoutUser } from "#/features/logout/logoutUser";
+import { showUnexpectedErrorToast } from "#/lib/toast";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -18,6 +22,15 @@ import { appAtoms } from "@/stores/app";
 
 export function UserDropdown() {
   const user = useSelector(appAtoms.user);
+
+  async function onLogout() {
+    try {
+      await logoutUser();
+      toast.success(t`You've successfully logged out!`);
+    } catch (error: unknown) {
+      showUnexpectedErrorToast(error);
+    }
+  }
 
   return (
     <DropdownMenu>
@@ -40,11 +53,7 @@ export function UserDropdown() {
               <Trans>Profile</Trans>
             </Link>
           </DropdownMenuItem>
-          <DropdownMenuItem
-            className="cursor-pointer"
-            variant="destructive"
-            onClick={() => console.log("Log out clicked")}
-          >
+          <DropdownMenuItem className="cursor-pointer" variant="destructive" onClick={onLogout}>
             <LogOutIcon />
             <Trans>Log out</Trans>
           </DropdownMenuItem>

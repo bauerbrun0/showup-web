@@ -53,7 +53,7 @@ msgstr "Light"
 msgid "Log in"
 msgstr "Log in"
 
-#: src/components/layouts/header/UserDropdown.tsx:49
+#: src/components/layouts/header/UserDropdown.tsx:58
 msgid "Log out"
 msgstr "Log out"
 
@@ -66,7 +66,7 @@ msgstr "Password"
 msgid "password_required"
 msgstr "Password is required."
 
-#: src/components/layouts/header/UserDropdown.tsx:40
+#: src/components/layouts/header/UserDropdown.tsx:53
 msgid "Profile"
 msgstr "Profile"
 
@@ -94,3 +94,7 @@ msgstr "Welcome back, {0}!"
 #: src/features/login/components/LoginForm.tsx:111
 msgid "Wrong credentials."
 msgstr "Wrong credentials."
+
+#: src/components/layouts/header/UserDropdown.tsx:29
+msgid "You've successfully logged out!"
+msgstr "You've successfully logged out!"
