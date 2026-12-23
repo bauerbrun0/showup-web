@@ -1,6 +1,9 @@
 import { Trans } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
+import { useSelector } from "@tanstack/react-store";
 import { LogOutIcon, UserIcon } from "lucide-react";
+
+import type { User } from "@/api/schemas/user";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -11,8 +14,11 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { UserAvatar } from "@/components/UserAvatar";
+import { appAtoms } from "@/stores/app";
 
 export function UserDropdown() {
+  const user = useSelector(appAtoms.user);
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -22,7 +28,7 @@ export function UserDropdown() {
             size="icon"
             className="h-9 w-9 cursor-pointer overflow-hidden rounded-full"
           >
-            <UserAvatar seed="admin" animation={true} />
+            <UserAvatar seed={(user as User).email} animation={true} />
           </Button>
         }
       />

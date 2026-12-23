@@ -7,6 +7,10 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: hu\n"
 
+#: src/lib/toast.ts:5
+msgid "An unexpected error occured."
+msgstr "Nem várt hiba történt."
+
 #: src/components/layouts/header/NavigationMenu.tsx:35
 #: src/components/layouts/sidebar/AppSidebar.tsx:32
 msgid "Bookings"
@@ -15,6 +19,24 @@ msgstr "Foglalások"
 #: src/components/ui/mode-toggle.tsx:32
 msgid "Dark"
 msgstr "Sötét"
+
+#: src/features/login/components/LoginForm.tsx:78
+msgid "Email"
+msgstr "E-mail"
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:3
+msgid "email_required"
+msgstr "E-mail megadása kötelező."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:4
+msgid "email_invalid"
+msgstr "Hibás e-mail cím."
+
+#: src/features/login/components/LoginForm.tsx:64
+msgid "Enter your email and password below to login to your account"
+msgstr "Add meg az e-mail-címedet és a jelszavadat a bejelentkezéshez!"
 
 #: src/components/layouts/header/NavigationMenu.tsx:25
 #: src/components/layouts/sidebar/AppSidebar.tsx:27
@@ -25,19 +47,30 @@ msgstr "Események"
 msgid "Light"
 msgstr "Világos"
 
-#: src/components/layouts/header/Header.tsx:47
+#: src/components/layouts/header/Header.tsx:48
+#: src/features/login/components/LoginForm.tsx:62
+#: src/features/login/components/LoginForm.tsx:117
 msgid "Log in"
 msgstr "Bejelentkezés"
 
-#: src/components/layouts/header/UserDropdown.tsx:43
+#: src/components/layouts/header/UserDropdown.tsx:49
 msgid "Log out"
 msgstr "Kijelentkezés"
 
-#: src/components/layouts/header/UserDropdown.tsx:34
+#: src/features/login/components/LoginForm.tsx:95
+msgid "Password"
+msgstr "Jelszó"
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:5
+msgid "password_required"
+msgstr "Jelszó megadása kötelező."
+
+#: src/components/layouts/header/UserDropdown.tsx:40
 msgid "Profile"
 msgstr "Profil"
 
-#: src/components/layouts/header/Header.tsx:54
+#: src/components/layouts/header/Header.tsx:55
 msgid "Register"
 msgstr "Regisztráció"
 
@@ -49,6 +82,15 @@ msgstr "Válassz nyelvet"
 msgid "System"
 msgstr "Rendszer"
 
-#: src/components/layouts/AppLayout.tsx:20
+#: src/routes/__root.tsx:23
 msgid "Unable to reach the server."
 msgstr "Nem sikerült kapcsolódni a szerverhez."
+
+#. placeholder {0}: user.firstName
+#: src/features/login/components/LoginForm.tsx:41
+msgid "Welcome back, {0}!"
+msgstr "Üdv újra, {0}!"
+
+#: src/features/login/components/LoginForm.tsx:111
+msgid "Wrong credentials."
+msgstr "Hibás e-mail cím vagy jelszó."
