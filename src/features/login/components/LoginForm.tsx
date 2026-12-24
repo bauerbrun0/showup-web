@@ -1,7 +1,7 @@
 import { t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 import { Trans } from "@lingui/react/macro";
-import { useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -116,6 +116,12 @@ export function LoginForm() {
               <Button type="submit">
                 <Trans>Log in</Trans>
               </Button>
+              <FieldDescription className="text-center">
+                <Trans>Don't have an account?</Trans>{" "}
+                <Link to="/register">
+                  <Trans>Register here</Trans>
+                </Link>
+              </FieldDescription>
             </Field>
           </FieldGroup>
         </form>

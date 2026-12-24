@@ -7,6 +7,15 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: hu\n"
 
+#: src/features/registration/components/RegistrationForm.tsx:172
+msgid "Already have an account?"
+msgstr "Van már fiókod?"
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:6
+msgid "email_unique"
+msgstr "Ez az e-mail cím már használatban van."
+
 #: src/lib/toast.ts:5
 msgid "An unexpected error occured."
 msgstr "Nem várt hiba történt."
@@ -16,13 +25,27 @@ msgstr "Nem várt hiba történt."
 msgid "Bookings"
 msgstr "Foglalások"
 
+#: src/features/registration/components/RegistrationForm.tsx:150
+msgid "Confirm password"
+msgstr "Jelszó megerősítése"
+
 #: src/components/ui/mode-toggle.tsx:32
 msgid "Dark"
 msgstr "Sötét"
 
+#: src/features/login/components/LoginForm.tsx:120
+msgid "Don't have an account?"
+msgstr "Nincs még fiókod?"
+
 #: src/features/login/components/LoginForm.tsx:78
+#: src/features/registration/components/RegistrationForm.tsx:79
 msgid "Email"
 msgstr "E-mail"
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:5
+msgid "email_max_255"
+msgstr "Az e-mail maximum 255 karakter hosszú lehet"
 
 #. js-lingui-explicit-id
 #: src/i18n/messages.ts:3
@@ -43,6 +66,54 @@ msgstr "Add meg az e-mail-címedet és a jelszavadat a bejelentkezéshez!"
 msgid "Events"
 msgstr "Események"
 
+#: src/features/registration/components/RegistrationForm.tsx:97
+msgid "First name"
+msgstr "Keresztnév"
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:10
+msgid "first_name_min_1"
+msgstr "Keresztnév megadása kötelező."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:8
+msgid "first_name_required"
+msgstr "Keresztnév megadása kötelező."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:9
+msgid "first_name_string"
+msgstr "A keresztnévnek szövegnek kell lennie."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:11
+msgid "first_name_max_100"
+msgstr "A keresztnév maximum 100 karakter hosszú lehet."
+
+#: src/features/registration/components/RegistrationForm.tsx:113
+msgid "Last name"
+msgstr "Vezetéknév"
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:15
+msgid "last_name_min_1"
+msgstr "Vezetéknév megadása kötelező."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:13
+msgid "last_name_required"
+msgstr "Vezetéknév megadása kötelező."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:14
+msgid "last_name_string"
+msgstr "A vezetéknévnek szövegnek kell lennie."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:16
+msgid "last_name_max_100"
+msgstr "A vezetéknév maximum 100 karakter hosszú lehet."
+
 #: src/components/ui/mode-toggle.tsx:29
 msgid "Light"
 msgstr "Világos"
@@ -50,6 +121,7 @@ msgstr "Világos"
 #: src/components/layouts/header/Header.tsx:48
 #: src/features/login/components/LoginForm.tsx:62
 #: src/features/login/components/LoginForm.tsx:117
+#: src/features/registration/components/RegistrationForm.tsx:174
 msgid "Log in"
 msgstr "Bejelentkezés"
 
@@ -58,20 +130,53 @@ msgid "Log out"
 msgstr "Kijelentkezés"
 
 #: src/features/login/components/LoginForm.tsx:95
+#: src/features/registration/components/RegistrationForm.tsx:130
 msgid "Password"
 msgstr "Jelszó"
 
 #. js-lingui-explicit-id
-#: src/i18n/messages.ts:5
+#: src/i18n/messages.ts:18
 msgid "password_required"
 msgstr "Jelszó megadása kötelező."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:20
+msgid "password_min_12"
+msgstr "A jelszónak legalább 12 karakter hosszúnak kell lennie."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:19
+msgid "password_string"
+msgstr "A jelszónak szövegnek kell lennie."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:21
+msgid "password_max_128"
+msgstr "A jelszó maximum 128 karakter hosszú lehet."
+
+#: src/features/registration/components/RegistrationForm.tsx:162
+msgid "Passwords do not match."
+msgstr "A két jelszó nem egyezik."
 
 #: src/components/layouts/header/UserDropdown.tsx:53
 msgid "Profile"
 msgstr "Profil"
 
 #: src/components/layouts/header/Header.tsx:55
+#: src/features/registration/components/RegistrationForm.tsx:168
 msgid "Register"
+msgstr "Regisztráció"
+
+#: src/features/registration/components/RegistrationForm.tsx:65
+msgid "Register a new user by entering your data below"
+msgstr "Új felhasználó regisztrálása."
+
+#: src/features/login/components/LoginForm.tsx:122
+msgid "Register here"
+msgstr "Regisztráció"
+
+#: src/features/registration/components/RegistrationForm.tsx:63
+msgid "Registration"
 msgstr "Regisztráció"
 
 #: src/components/layouts/header/LanguageSelect.tsx:42
@@ -82,6 +187,11 @@ msgstr "Válassz nyelvet"
 msgid "System"
 msgstr "Rendszer"
 
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:22
+msgid "password_confirmed"
+msgstr "A két jelszó nem egyezik."
+
 #: src/lib/initializeApp.ts:18
 msgid "Unable to reach the server."
 msgstr "Nem sikerült kapcsolódni a szerverhez."
@@ -91,10 +201,23 @@ msgstr "Nem sikerült kapcsolódni a szerverhez."
 msgid "Welcome back, {0}!"
 msgstr "Üdv újra, {0}!"
 
+#. placeholder {0}: user.firstName
+#: src/features/registration/components/RegistrationForm.tsx:46
+msgid "Welcome, {0}!"
+msgstr "Üdv, {0}!"
+
 #: src/features/login/components/LoginForm.tsx:111
 msgid "Wrong credentials."
 msgstr "Hibás e-mail cím vagy jelszó."
 
+#: src/features/registration/components/RegistrationForm.tsx:161
+msgid "You must confirm your password."
+msgstr "Add meg újra a jelszót."
+
 #: src/components/layouts/header/UserDropdown.tsx:29
 msgid "You've successfully logged out!"
 msgstr "Sikeres kijelentkezés."
+
+#: src/features/registration/components/RegistrationForm.tsx:47
+msgid "Your account has been created successfully. You can now log in with your email and password."
+msgstr "A fiókodat sikeresen létrehoztuk. Most már bejelentkezhetsz az e-mail-címeddel és a jelszavaddal."

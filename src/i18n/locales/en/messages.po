@@ -7,6 +7,15 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
+#: src/features/registration/components/RegistrationForm.tsx:172
+msgid "Already have an account?"
+msgstr "Already have an account?"
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:6
+msgid "email_unique"
+msgstr "An account with this email address already exists."
+
 #: src/lib/toast.ts:5
 msgid "An unexpected error occured."
 msgstr "An unexpected error occured."
@@ -16,13 +25,27 @@ msgstr "An unexpected error occured."
 msgid "Bookings"
 msgstr "Bookings"
 
+#: src/features/registration/components/RegistrationForm.tsx:150
+msgid "Confirm password"
+msgstr "Confirm password"
+
 #: src/components/ui/mode-toggle.tsx:32
 msgid "Dark"
 msgstr "Dark"
 
+#: src/features/login/components/LoginForm.tsx:120
+msgid "Don't have an account?"
+msgstr "Don't have an account?"
+
 #: src/features/login/components/LoginForm.tsx:78
+#: src/features/registration/components/RegistrationForm.tsx:79
 msgid "Email"
 msgstr "Email"
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:5
+msgid "email_max_255"
+msgstr "Email address must not exceed 255 characters."
 
 #. js-lingui-explicit-id
 #: src/i18n/messages.ts:3
@@ -43,6 +66,54 @@ msgstr "Enter your email and password below to login to your account"
 msgid "Events"
 msgstr "Events"
 
+#: src/features/registration/components/RegistrationForm.tsx:97
+msgid "First name"
+msgstr "First name"
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:10
+msgid "first_name_min_1"
+msgstr "First name cannot be empty."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:8
+msgid "first_name_required"
+msgstr "First name is required."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:9
+msgid "first_name_string"
+msgstr "First name must be text."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:11
+msgid "first_name_max_100"
+msgstr "First name must not exceed 100 characters."
+
+#: src/features/registration/components/RegistrationForm.tsx:113
+msgid "Last name"
+msgstr "Last name"
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:15
+msgid "last_name_min_1"
+msgstr "Last name cannot be empty."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:13
+msgid "last_name_required"
+msgstr "Last name is required."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:14
+msgid "last_name_string"
+msgstr "Last name must be text."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:16
+msgid "last_name_max_100"
+msgstr "Last name must not exceed 100 characters."
+
 #: src/components/ui/mode-toggle.tsx:29
 msgid "Light"
 msgstr "Light"
@@ -50,6 +121,7 @@ msgstr "Light"
 #: src/components/layouts/header/Header.tsx:48
 #: src/features/login/components/LoginForm.tsx:62
 #: src/features/login/components/LoginForm.tsx:117
+#: src/features/registration/components/RegistrationForm.tsx:174
 msgid "Log in"
 msgstr "Log in"
 
@@ -58,21 +130,54 @@ msgid "Log out"
 msgstr "Log out"
 
 #: src/features/login/components/LoginForm.tsx:95
+#: src/features/registration/components/RegistrationForm.tsx:130
 msgid "Password"
 msgstr "Password"
 
 #. js-lingui-explicit-id
-#: src/i18n/messages.ts:5
+#: src/i18n/messages.ts:18
 msgid "password_required"
 msgstr "Password is required."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:20
+msgid "password_min_12"
+msgstr "Password must be at least 12 characters long."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:19
+msgid "password_string"
+msgstr "Password must be text."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:21
+msgid "password_max_128"
+msgstr "Password must not exceed 128 characters."
+
+#: src/features/registration/components/RegistrationForm.tsx:162
+msgid "Passwords do not match."
+msgstr "Passwords do not match."
 
 #: src/components/layouts/header/UserDropdown.tsx:53
 msgid "Profile"
 msgstr "Profile"
 
 #: src/components/layouts/header/Header.tsx:55
+#: src/features/registration/components/RegistrationForm.tsx:168
 msgid "Register"
 msgstr "Register"
+
+#: src/features/registration/components/RegistrationForm.tsx:65
+msgid "Register a new user by entering your data below"
+msgstr "Register a new user by entering your data below"
+
+#: src/features/login/components/LoginForm.tsx:122
+msgid "Register here"
+msgstr "Register here"
+
+#: src/features/registration/components/RegistrationForm.tsx:63
+msgid "Registration"
+msgstr "Registration"
 
 #: src/components/layouts/header/LanguageSelect.tsx:42
 msgid "Select Language"
@@ -81,6 +186,11 @@ msgstr "Select Language"
 #: src/components/ui/mode-toggle.tsx:35
 msgid "System"
 msgstr "System"
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:22
+msgid "password_confirmed"
+msgstr "The password confirmation does not match."
 
 #: src/lib/initializeApp.ts:18
 msgid "Unable to reach the server."
@@ -91,10 +201,23 @@ msgstr "Unable to reach the server."
 msgid "Welcome back, {0}!"
 msgstr "Welcome back, {0}!"
 
+#. placeholder {0}: user.firstName
+#: src/features/registration/components/RegistrationForm.tsx:46
+msgid "Welcome, {0}!"
+msgstr "Welcome, {0}!"
+
 #: src/features/login/components/LoginForm.tsx:111
 msgid "Wrong credentials."
 msgstr "Wrong credentials."
 
+#: src/features/registration/components/RegistrationForm.tsx:161
+msgid "You must confirm your password."
+msgstr "You must confirm your password."
+
 #: src/components/layouts/header/UserDropdown.tsx:29
 msgid "You've successfully logged out!"
 msgstr "You've successfully logged out!"
+
+#: src/features/registration/components/RegistrationForm.tsx:47
+msgid "Your account has been created successfully. You can now log in with your email and password."
+msgstr "Your account has been created successfully. You can now log in with your email and password."

@@ -50,7 +50,7 @@ export function Header() {
             </Link>
           )}
           {!user && location.pathname === "/login" && (
-            <Link to="/">
+            <Link to="/register">
               <Button className="cursor-pointer">
                 <Trans>Register</Trans>
               </Button>
