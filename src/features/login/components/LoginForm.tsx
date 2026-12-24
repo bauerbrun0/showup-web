@@ -5,7 +5,6 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
 
-import { getCsrfCookie } from "@/api/requests";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
@@ -35,7 +34,6 @@ export function LoginForm() {
   async function onLogin() {
     clearValidationErrors();
     try {
-      await getCsrfCookie();
       await login(email, password);
       const user = await fetchAndStoreAuthenticatedUser();
       toast.success(t`Welcome back, ${user.firstName}!`);
