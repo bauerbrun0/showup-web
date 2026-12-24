@@ -8,6 +8,10 @@ import { appAtoms } from "@/stores/app";
 
 export const Route = createFileRoute("/_authed/profile")({
   component: RouteComponent,
+  head: () => {
+    const user = appAtoms.user.get();
+    return { meta: [{ title: `${user?.firstName} ${user?.lastName} | ShowUp` }] };
+  },
 });
 
 function RouteComponent() {
