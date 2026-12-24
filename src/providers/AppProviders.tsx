@@ -2,11 +2,11 @@ import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
-import { messages as enMessages } from "#/i18n/locales/en/messages";
-import { messages as huMessages } from "#/i18n/locales/hu/messages";
-import { appAtoms } from "#/stores/app";
 import { ThemeProvider } from "@/components/ui/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { messages as enMessages } from "@/i18n/locales/en/messages";
+import { messages as huMessages } from "@/i18n/locales/hu/messages";
+import { appAtoms } from "@/stores/app";
 
 const queryClient = new QueryClient();
 

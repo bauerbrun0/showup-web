@@ -1,8 +1,3 @@
-import { t } from "@lingui/core/macro";
-import { useEffect } from "react";
-import { toast } from "sonner";
-
-import { getHealth } from "#/api/requests/health";
 import { SidebarProvider } from "@/components/ui/sidebar";
 
 import { Header } from "./header/Header";
@@ -13,19 +8,6 @@ interface Props {
 }
 
 export function AppLayout({ children }: Props) {
-  async function checkServerConnection() {
-    try {
-      await getHealth();
-    } catch (error: unknown) {
-      toast.error(t`Unable to reach the server.`);
-      console.error("Health check failed:", error);
-    }
-  }
-
-  useEffect(() => {
-    checkServerConnection();
-  }, []);
-
   return (
     <SidebarProvider defaultOpen={false}>
       <AppSidebar />

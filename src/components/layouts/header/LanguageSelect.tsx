@@ -2,9 +2,8 @@ import { Trans } from "@lingui/react/macro";
 import { useAtom } from "@tanstack/react-store";
 import { cn } from "cn";
 
-import type { Locale } from "#/i18n/types";
+import type { Locale } from "@/i18n/types";
 
-import { appAtoms } from "#/stores/app";
 import {
   Select,
   SelectContent,
@@ -14,6 +13,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { appAtoms } from "@/stores/app";
 
 const localeFlags: Record<Locale, string> = {
   en: "gb",

@@ -1,21 +1,22 @@
 import { Trans } from "@lingui/react/macro";
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
+import { useSelector } from "@tanstack/react-store";
 import { PanelLeftIcon } from "lucide-react";
-import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { CalendarCheckIcon } from "@/components/ui/calendar-check";
 import { ModeToggle } from "@/components/ui/mode-toggle";
 import { Separator } from "@/components/ui/separator";
 import { useSidebar } from "@/components/ui/sidebar";
+import { appAtoms } from "@/stores/app";
 
 import { LanguageSelect } from "./LanguageSelect";
 import { NavigationMenu } from "./NavigationMenu";
 import { UserDropdown } from "./UserDropdown";
 
 export function Header() {
-  const [user] = useState(true);
-  const [onLoginPage] = useState(false);
+  const user = useSelector(appAtoms.user);
+  const location = useLocation();
 
   const { toggleSidebar } = useSidebar();
 
@@ -41,15 +42,15 @@ export function Header() {
           <ModeToggle />
           <LanguageSelect />
           {user && <UserDropdown />}
-          {!user && !onLoginPage && (
-            <Link to="/">
+          {!user && location.pathname !== "/login" && (
+            <Link to="/login">
               <Button className="cursor-pointer">
                 <Trans>Log in</Trans>
               </Button>
             </Link>
           )}
-          {!user && onLoginPage && (
-            <Link to="/">
+          {!user && location.pathname === "/login" && (
+            <Link to="/register">
               <Button className="cursor-pointer">
                 <Trans>Register</Trans>
               </Button>
