@@ -7,6 +7,15 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: hu\n"
 
+#: src/features/profilePage/components/ProfilePage.tsx:115
+msgid "Account Information"
+msgstr "Fiók információ"
+
+#: src/features/profilePage/components/ProfilePage.tsx:54
+#: src/features/profilePage/components/ProfilePage.tsx:122
+msgid "Admin"
+msgstr "Adminisztrátor"
+
 #: src/features/registration/components/RegistrationForm.tsx:172
 msgid "Already have an account?"
 msgstr "Van már fiókod?"
@@ -29,15 +38,20 @@ msgstr "Foglalások"
 msgid "Confirm password"
 msgstr "Jelszó megerősítése"
 
+#: src/features/profilePage/components/ProfilePage.tsx:123
+msgid "Created"
+msgstr "Létrehozva"
+
 #: src/components/ui/mode-toggle.tsx:32
 msgid "Dark"
 msgstr "Sötét"
 
-#: src/features/login/components/LoginForm.tsx:120
+#: src/features/login/components/LoginForm.tsx:118
 msgid "Don't have an account?"
 msgstr "Nincs még fiókod?"
 
-#: src/features/login/components/LoginForm.tsx:78
+#: src/features/login/components/LoginForm.tsx:76
+#: src/features/profilePage/components/ProfilePage.tsx:98
 #: src/features/registration/components/RegistrationForm.tsx:79
 msgid "Email"
 msgstr "E-mail"
@@ -57,7 +71,7 @@ msgstr "E-mail megadása kötelező."
 msgid "email_invalid"
 msgstr "Hibás e-mail cím."
 
-#: src/features/login/components/LoginForm.tsx:64
+#: src/features/login/components/LoginForm.tsx:62
 msgid "Enter your email and password below to login to your account"
 msgstr "Add meg az e-mail-címedet és a jelszavadat a bejelentkezéshez!"
 
@@ -66,6 +80,7 @@ msgstr "Add meg az e-mail-címedet és a jelszavadat a bejelentkezéshez!"
 msgid "Events"
 msgstr "Események"
 
+#: src/features/profilePage/components/ProfilePage.tsx:96
 #: src/features/registration/components/RegistrationForm.tsx:97
 msgid "First name"
 msgstr "Keresztnév"
@@ -90,6 +105,12 @@ msgstr "A keresztnévnek szövegnek kell lennie."
 msgid "first_name_max_100"
 msgstr "A keresztnév maximum 100 karakter hosszú lehet."
 
+#. placeholder {0}: dateFormatter.format(user.createdAt)
+#: src/features/profilePage/components/ProfilePage.tsx:64
+msgid "Joined on {0}"
+msgstr "Csatlakozott {0}"
+
+#: src/features/profilePage/components/ProfilePage.tsx:97
 #: src/features/registration/components/RegistrationForm.tsx:113
 msgid "Last name"
 msgstr "Vezetéknév"
@@ -114,13 +135,17 @@ msgstr "A vezetéknévnek szövegnek kell lennie."
 msgid "last_name_max_100"
 msgstr "A vezetéknév maximum 100 karakter hosszú lehet."
 
+#: src/features/profilePage/components/ProfilePage.tsx:124
+msgid "Last updated"
+msgstr "Utoljára frissítve"
+
 #: src/components/ui/mode-toggle.tsx:29
 msgid "Light"
 msgstr "Világos"
 
 #: src/components/layouts/header/Header.tsx:48
-#: src/features/login/components/LoginForm.tsx:62
-#: src/features/login/components/LoginForm.tsx:117
+#: src/features/login/components/LoginForm.tsx:60
+#: src/features/login/components/LoginForm.tsx:115
 #: src/features/registration/components/RegistrationForm.tsx:174
 msgid "Log in"
 msgstr "Bejelentkezés"
@@ -129,7 +154,7 @@ msgstr "Bejelentkezés"
 msgid "Log out"
 msgstr "Kijelentkezés"
 
-#: src/features/login/components/LoginForm.tsx:95
+#: src/features/login/components/LoginForm.tsx:93
 #: src/features/registration/components/RegistrationForm.tsx:130
 msgid "Password"
 msgstr "Jelszó"
@@ -158,7 +183,12 @@ msgstr "A jelszó maximum 128 karakter hosszú lehet."
 msgid "Passwords do not match."
 msgstr "A két jelszó nem egyezik."
 
+#: src/features/profilePage/components/ProfilePage.tsx:89
+msgid "Personal Information"
+msgstr "Személyes adatok"
+
 #: src/components/layouts/header/UserDropdown.tsx:53
+#: src/features/profilePage/components/ProfilePage.tsx:23
 msgid "Profile"
 msgstr "Profil"
 
@@ -171,13 +201,25 @@ msgstr "Regisztráció"
 msgid "Register a new user by entering your data below"
 msgstr "Új felhasználó regisztrálása."
 
-#: src/features/login/components/LoginForm.tsx:122
+#: src/features/login/components/LoginForm.tsx:120
 msgid "Register here"
 msgstr "Regisztráció"
 
 #: src/features/registration/components/RegistrationForm.tsx:63
 msgid "Registration"
 msgstr "Regisztráció"
+
+#: src/features/profilePage/components/ProfilePage.tsx:122
+msgid "Role"
+msgstr "Szerepkör"
+
+#: src/features/profilePage/components/ProfilePage.tsx:118
+msgid "See your account information below."
+msgstr "Alább megtekintheted a fiókod adatait."
+
+#: src/features/profilePage/components/ProfilePage.tsx:92
+msgid "See your personal details below."
+msgstr "Alább megtekintheted a személyes adataidat."
 
 #: src/components/layouts/header/LanguageSelect.tsx:42
 msgid "Select Language"
@@ -196,8 +238,13 @@ msgstr "A két jelszó nem egyezik."
 msgid "Unable to reach the server."
 msgstr "Nem sikerült kapcsolódni a szerverhez."
 
+#: src/features/profilePage/components/ProfilePage.tsx:58
+#: src/features/profilePage/components/ProfilePage.tsx:122
+msgid "User"
+msgstr "Felhasználó"
+
 #. placeholder {0}: user.firstName
-#: src/features/login/components/LoginForm.tsx:41
+#: src/features/login/components/LoginForm.tsx:39
 msgid "Welcome back, {0}!"
 msgstr "Üdv újra, {0}!"
 
@@ -206,9 +253,13 @@ msgstr "Üdv újra, {0}!"
 msgid "Welcome, {0}!"
 msgstr "Üdv, {0}!"
 
-#: src/features/login/components/LoginForm.tsx:111
+#: src/features/login/components/LoginForm.tsx:109
 msgid "Wrong credentials."
 msgstr "Hibás e-mail cím vagy jelszó."
+
+#: src/routes/_authed.tsx:14
+msgid "You have to log in to access this page!"
+msgstr "Be kell jelentkezned az oldal eléréséhez!"
 
 #: src/features/registration/components/RegistrationForm.tsx:161
 msgid "You must confirm your password."
