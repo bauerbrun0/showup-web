@@ -18,6 +18,15 @@ export const Route = createRootRoute({
 
     await initializeAppOnce();
   },
+  head: () => ({
+    links: [
+      {
+        rel: "icon",
+        type: "image/svg+xml",
+        href: "/favicon.svg",
+      },
+    ],
+  }),
 });
 
 function RootComponent() {
