@@ -1,5 +1,4 @@
-import { t } from "@lingui/core/macro";
-import { useLingui } from "@lingui/react";
+import { useLingui } from "@lingui/react/macro";
 import { Trans } from "@lingui/react/macro";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
@@ -16,7 +15,7 @@ import type { RegistrationValidationErrors } from "../registrationValidationErro
 import { getRegistrationValidationErrors, register } from "../request";
 
 export function RegistrationForm() {
-  const { i18n } = useLingui();
+  const { i18n, t } = useLingui();
   const navigate = useNavigate();
 
   const [email, setEmail] = useState("");

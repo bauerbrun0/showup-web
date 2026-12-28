@@ -1,5 +1,4 @@
-import { t } from "@lingui/core/macro";
-import { useLingui } from "@lingui/react";
+import { useLingui } from "@lingui/react/macro";
 import { Trans } from "@lingui/react/macro";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
@@ -17,7 +16,7 @@ import type { LoginValidationErrors } from "../loginValidationErrorSchema";
 import { getLoginValidationErrors, isWrongCredentialsError, login } from "../request";
 
 export function LoginForm() {
-  const { i18n } = useLingui();
+  const { i18n, t } = useLingui();
   const navigate = useNavigate();
 
   const [email, setEmail] = useState("");

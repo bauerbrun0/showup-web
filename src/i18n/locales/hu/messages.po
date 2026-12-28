@@ -7,16 +7,34 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: hu\n"
 
-#: src/features/profilePage/components/ProfilePage.tsx:115
+#. placeholder {0}: event.capacity
+#: src/features/queryEvents/components/EventCard.tsx:71
+msgid "{0} spots available"
+msgstr "{0} szabad hely"
+
+#: src/features/queryEvents/components/EventCard.tsx:74
+msgid "{attending} attending"
+msgstr "{attending} résztvevő"
+
+#. placeholder {0}: event.capacity
+#: src/features/queryEvents/components/EventCard.tsx:66
+msgid "{attending} of {0} spots taken"
+msgstr "{attending} / {0} hely foglalt"
+
+#: src/components/errors/NotFoundPage.tsx:18
+msgid "404 - Not Found"
+msgstr "404 - Oldal nem található"
+
+#: src/features/profilePage/components/AccountInformationCard.tsx:26
 msgid "Account Information"
 msgstr "Fiók információ"
 
-#: src/features/profilePage/components/ProfilePage.tsx:54
-#: src/features/profilePage/components/ProfilePage.tsx:122
+#: src/features/profilePage/components/AccountInformationCard.tsx:33
+#: src/features/profilePage/components/ProfileOverviewCard.tsx:32
 msgid "Admin"
 msgstr "Adminisztrátor"
 
-#: src/features/registration/components/RegistrationForm.tsx:172
+#: src/features/registration/components/RegistrationForm.tsx:171
 msgid "Already have an account?"
 msgstr "Van már fiókod?"
 
@@ -25,20 +43,35 @@ msgstr "Van már fiókod?"
 msgid "email_unique"
 msgstr "Ez az e-mail cím már használatban van."
 
+#: src/features/queryEvents/components/Error.tsx:25
+msgid "An error occured"
+msgstr "Hiba történt"
+
+#: src/components/errors/ErrorPage.tsx:23
 #: src/lib/toast.ts:5
 msgid "An unexpected error occured."
 msgstr "Nem várt hiba történt."
+
+#: src/components/errors/ErrorPage.tsx:35
+#: src/components/errors/NotFoundPage.tsx:27
+msgid "Back to homepage"
+msgstr "Vissza a kezdőoldalra"
 
 #: src/components/layouts/header/NavigationMenu.tsx:35
 #: src/components/layouts/sidebar/AppSidebar.tsx:32
 msgid "Bookings"
 msgstr "Foglalások"
 
-#: src/features/registration/components/RegistrationForm.tsx:150
+#: src/features/registration/components/RegistrationForm.tsx:149
 msgid "Confirm password"
 msgstr "Jelszó megerősítése"
 
-#: src/features/profilePage/components/ProfilePage.tsx:123
+#: src/routes/index.tsx:22
+msgid "Create event"
+msgstr "Esemény létrehozása"
+
+#: src/features/profilePage/components/AccountInformationCard.tsx:34
+#: src/features/queryEvents/components/SortSelect.tsx:26
 msgid "Created"
 msgstr "Létrehozva"
 
@@ -46,13 +79,13 @@ msgstr "Létrehozva"
 msgid "Dark"
 msgstr "Sötét"
 
-#: src/features/login/components/LoginForm.tsx:118
+#: src/features/login/components/LoginForm.tsx:117
 msgid "Don't have an account?"
 msgstr "Nincs még fiókod?"
 
-#: src/features/login/components/LoginForm.tsx:76
-#: src/features/profilePage/components/ProfilePage.tsx:98
-#: src/features/registration/components/RegistrationForm.tsx:79
+#: src/features/login/components/LoginForm.tsx:75
+#: src/features/profilePage/components/PersonalInformationCard.tsx:29
+#: src/features/registration/components/RegistrationForm.tsx:78
 msgid "Email"
 msgstr "E-mail"
 
@@ -71,17 +104,26 @@ msgstr "E-mail megadása kötelező."
 msgid "email_invalid"
 msgstr "Hibás e-mail cím."
 
-#: src/features/login/components/LoginForm.tsx:62
+#: src/features/queryEvents/components/SearchField.tsx:56
+msgid "Enter at least 2 characters."
+msgstr "Adj meg legalább 2 karaktert!"
+
+#: src/features/login/components/LoginForm.tsx:61
 msgid "Enter your email and password below to login to your account"
 msgstr "Add meg az e-mail-címedet és a jelszavadat a bejelentkezéshez!"
 
 #: src/components/layouts/header/NavigationMenu.tsx:25
 #: src/components/layouts/sidebar/AppSidebar.tsx:27
+#: src/routes/index.tsx:18
 msgid "Events"
 msgstr "Események"
 
-#: src/features/profilePage/components/ProfilePage.tsx:96
-#: src/features/registration/components/RegistrationForm.tsx:97
+#: src/features/queryEvents/components/Pagination.tsx:46
+msgid "First"
+msgstr "Első"
+
+#: src/features/profilePage/components/PersonalInformationCard.tsx:27
+#: src/features/registration/components/RegistrationForm.tsx:96
 msgid "First name"
 msgstr "Keresztnév"
 
@@ -106,12 +148,16 @@ msgid "first_name_max_100"
 msgstr "A keresztnév maximum 100 karakter hosszú lehet."
 
 #. placeholder {0}: dateFormatter.format(user.createdAt)
-#: src/features/profilePage/components/ProfilePage.tsx:64
+#: src/features/profilePage/components/ProfileOverviewCard.tsx:42
 msgid "Joined on {0}"
 msgstr "Csatlakozott {0}"
 
-#: src/features/profilePage/components/ProfilePage.tsx:97
-#: src/features/registration/components/RegistrationForm.tsx:113
+#: src/features/queryEvents/components/Pagination.tsx:97
+msgid "Last"
+msgstr "Utolsó"
+
+#: src/features/profilePage/components/PersonalInformationCard.tsx:28
+#: src/features/registration/components/RegistrationForm.tsx:112
 msgid "Last name"
 msgstr "Vezetéknév"
 
@@ -135,7 +181,7 @@ msgstr "A vezetéknévnek szövegnek kell lennie."
 msgid "last_name_max_100"
 msgstr "A vezetéknév maximum 100 karakter hosszú lehet."
 
-#: src/features/profilePage/components/ProfilePage.tsx:124
+#: src/features/profilePage/components/AccountInformationCard.tsx:35
 msgid "Last updated"
 msgstr "Utoljára frissítve"
 
@@ -143,10 +189,10 @@ msgstr "Utoljára frissítve"
 msgid "Light"
 msgstr "Világos"
 
-#: src/components/layouts/header/Header.tsx:48
-#: src/features/login/components/LoginForm.tsx:60
-#: src/features/login/components/LoginForm.tsx:115
-#: src/features/registration/components/RegistrationForm.tsx:174
+#: src/components/layouts/header/Header.tsx:57
+#: src/features/login/components/LoginForm.tsx:59
+#: src/features/login/components/LoginForm.tsx:114
+#: src/features/registration/components/RegistrationForm.tsx:173
 msgid "Log in"
 msgstr "Bejelentkezés"
 
@@ -154,8 +200,20 @@ msgstr "Bejelentkezés"
 msgid "Log out"
 msgstr "Kijelentkezés"
 
-#: src/features/login/components/LoginForm.tsx:93
-#: src/features/registration/components/RegistrationForm.tsx:130
+#: src/features/queryEvents/components/Pagination.tsx:86
+msgid "Next"
+msgstr "Következő"
+
+#: src/features/queryEvents/components/NoEventFound.tsx:29
+msgid "No event found"
+msgstr "Nem található esemény"
+
+#: src/features/queryEvents/components/NoEventFound.tsx:33
+msgid "No events match your search. Try different keywords."
+msgstr "Nincs a keresésnek megfelelő esemény. Próbálkozz más keresőszavakkal."
+
+#: src/features/login/components/LoginForm.tsx:92
+#: src/features/registration/components/RegistrationForm.tsx:129
 msgid "Password"
 msgstr "Jelszó"
 
@@ -179,45 +237,62 @@ msgstr "A jelszónak szövegnek kell lennie."
 msgid "password_max_128"
 msgstr "A jelszó maximum 128 karakter hosszú lehet."
 
-#: src/features/registration/components/RegistrationForm.tsx:162
+#: src/features/registration/components/RegistrationForm.tsx:161
 msgid "Passwords do not match."
 msgstr "A két jelszó nem egyezik."
 
-#: src/features/profilePage/components/ProfilePage.tsx:89
+#: src/features/profilePage/components/PersonalInformationCard.tsx:20
 msgid "Personal Information"
 msgstr "Személyes adatok"
 
+#: src/features/queryEvents/components/Pagination.tsx:57
+msgid "Previous"
+msgstr "Előző"
+
 #: src/components/layouts/header/UserDropdown.tsx:53
-#: src/features/profilePage/components/ProfilePage.tsx:23
+#: src/features/profilePage/components/ProfilePage.tsx:17
 msgid "Profile"
 msgstr "Profil"
 
-#: src/components/layouts/header/Header.tsx:55
-#: src/features/registration/components/RegistrationForm.tsx:168
+#: src/components/layouts/header/Header.tsx:64
+#: src/features/registration/components/RegistrationForm.tsx:167
 msgid "Register"
 msgstr "Regisztráció"
 
-#: src/features/registration/components/RegistrationForm.tsx:65
+#: src/features/registration/components/RegistrationForm.tsx:64
 msgid "Register a new user by entering your data below"
 msgstr "Új felhasználó regisztrálása."
 
-#: src/features/login/components/LoginForm.tsx:120
+#: src/features/login/components/LoginForm.tsx:119
 msgid "Register here"
 msgstr "Regisztráció"
 
-#: src/features/registration/components/RegistrationForm.tsx:63
+#: src/features/registration/components/RegistrationForm.tsx:62
 msgid "Registration"
 msgstr "Regisztráció"
 
-#: src/features/profilePage/components/ProfilePage.tsx:122
+#: src/features/queryEvents/components/Error.tsx:37
+#: src/features/queryEvents/components/NoEventFound.tsx:45
+msgid "Retry"
+msgstr "Újra"
+
+#: src/features/profilePage/components/AccountInformationCard.tsx:33
 msgid "Role"
 msgstr "Szerepkör"
 
-#: src/features/profilePage/components/ProfilePage.tsx:118
+#: src/features/queryEvents/components/SearchField.tsx:50
+msgid "Search"
+msgstr "Keresés"
+
+#: src/features/queryEvents/components/SearchField.tsx:42
+msgid "Search events..."
+msgstr "Események keresése..."
+
+#: src/features/profilePage/components/AccountInformationCard.tsx:29
 msgid "See your account information below."
 msgstr "Alább megtekintheted a fiókod adatait."
 
-#: src/features/profilePage/components/ProfilePage.tsx:92
+#: src/features/profilePage/components/PersonalInformationCard.tsx:23
 msgid "See your personal details below."
 msgstr "Alább megtekintheted a személyes adataidat."
 
@@ -225,35 +300,59 @@ msgstr "Alább megtekintheted a személyes adataidat."
 msgid "Select Language"
 msgstr "Válassz nyelvet"
 
+#: src/features/queryEvents/components/Error.tsx:28
+msgid "Something went wrong while loading events."
+msgstr "Hiba történt az események betöltése közben."
+
+#: src/components/errors/ErrorPage.tsx:26
+msgid "Something went wrong while loading this page. Please try again later or return to the homepage."
+msgstr "Hiba történt az oldal betöltése közben. Kérjük, próbáld meg később újra, vagy térj vissza a főoldalra."
+
+#: src/features/queryEvents/components/SortSelect.tsx:28
+msgid "Start"
+msgstr "Kezdés"
+
 #: src/components/ui/mode-toggle.tsx:35
 msgid "System"
 msgstr "Rendszer"
+
+#: src/components/errors/NotFoundPage.tsx:21
+msgid "The page you're looking for doesn't exist."
+msgstr "A keresett oldal nem található."
 
 #. js-lingui-explicit-id
 #: src/i18n/messages.ts:22
 msgid "password_confirmed"
 msgstr "A két jelszó nem egyezik."
 
+#: src/features/queryEvents/components/NoEventFound.tsx:35
+msgid "There are no events available right now."
+msgstr "Jelenleg nincsenek meghirdetett események."
+
+#: src/features/queryEvents/components/SortSelect.tsx:27
+msgid "Title"
+msgstr "Eseménynév"
+
 #: src/lib/initializeApp.ts:18
 msgid "Unable to reach the server."
 msgstr "Nem sikerült kapcsolódni a szerverhez."
 
-#: src/features/profilePage/components/ProfilePage.tsx:58
-#: src/features/profilePage/components/ProfilePage.tsx:122
+#: src/features/profilePage/components/AccountInformationCard.tsx:33
+#: src/features/profilePage/components/ProfileOverviewCard.tsx:36
 msgid "User"
 msgstr "Felhasználó"
 
 #. placeholder {0}: user.firstName
-#: src/features/login/components/LoginForm.tsx:39
+#: src/features/login/components/LoginForm.tsx:38
 msgid "Welcome back, {0}!"
 msgstr "Üdv újra, {0}!"
 
 #. placeholder {0}: user.firstName
-#: src/features/registration/components/RegistrationForm.tsx:46
+#: src/features/registration/components/RegistrationForm.tsx:45
 msgid "Welcome, {0}!"
 msgstr "Üdv, {0}!"
 
-#: src/features/login/components/LoginForm.tsx:109
+#: src/features/login/components/LoginForm.tsx:108
 msgid "Wrong credentials."
 msgstr "Hibás e-mail cím vagy jelszó."
 
@@ -261,7 +360,7 @@ msgstr "Hibás e-mail cím vagy jelszó."
 msgid "You have to log in to access this page!"
 msgstr "Be kell jelentkezned az oldal eléréséhez!"
 
-#: src/features/registration/components/RegistrationForm.tsx:161
+#: src/features/registration/components/RegistrationForm.tsx:160
 msgid "You must confirm your password."
 msgstr "Add meg újra a jelszót."
 
@@ -269,6 +368,6 @@ msgstr "Add meg újra a jelszót."
 msgid "You've successfully logged out!"
 msgstr "Sikeres kijelentkezés."
 
-#: src/features/registration/components/RegistrationForm.tsx:47
+#: src/features/registration/components/RegistrationForm.tsx:46
 msgid "Your account has been created successfully. You can now log in with your email and password."
 msgstr "A fiókodat sikeresen létrehoztuk. Most már bejelentkezhetsz az e-mail-címeddel és a jelszavaddal."

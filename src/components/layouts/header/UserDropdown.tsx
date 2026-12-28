@@ -1,5 +1,4 @@
-import { t } from "@lingui/core/macro";
-import { Trans } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
 import { useSelector } from "@tanstack/react-store";
 import { LogOutIcon, UserIcon } from "lucide-react";
@@ -21,6 +20,7 @@ import { showUnexpectedErrorToast } from "@/lib/toast";
 import { appAtoms } from "@/stores/app";
 
 export function UserDropdown() {
+  const { t } = useLingui();
   const user = useSelector(appAtoms.user);
 
   async function onLogout() {

@@ -1,5 +1,4 @@
-import { t } from "@lingui/core/macro";
-import { useLingui } from "@lingui/react";
+import { useLingui } from "@lingui/react/macro";
 import { Trans } from "@lingui/react/macro";
 import { useMemo } from "react";
 
@@ -14,7 +13,7 @@ interface Props {
 }
 
 export function AccountInformationCard({ user }: Props) {
-  const { i18n } = useLingui();
+  const { i18n, t } = useLingui();
   const dateFormatter = useMemo(
     () => new Intl.DateTimeFormat(i18n.locale, { dateStyle: "medium" }),
     [i18n.locale],
