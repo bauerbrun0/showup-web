@@ -12,7 +12,13 @@ msgstr ""
 msgid "{0} spots available"
 msgstr "{0} spots available"
 
+#. placeholder {0}: event.capacity - attending
+#: src/features/viewEvent/components/Event/Attendance.tsx:51
+msgid "{0} spots remaining"
+msgstr "{0} spots remaining"
+
 #: src/features/queryEvents/components/EventCard.tsx:74
+#: src/features/viewEvent/components/Event/Attendance.tsx:43
 msgid "{attending} attending"
 msgstr "{attending} attending"
 
@@ -21,9 +27,22 @@ msgstr "{attending} attending"
 msgid "{attending} of {0} spots taken"
 msgstr "{attending} of {0} spots taken"
 
+#. placeholder {0}: event.capacity
+#: src/features/viewEvent/components/Event/Attendance.tsx:39
+msgid "{attending} out of {0} spots taken"
+msgstr "{attending} out of {0} spots taken"
+
+#: src/features/viewEvent/components/EventNotFound.tsx:18
+msgid "404 - Event Not Found"
+msgstr "404 - Event Not Found"
+
 #: src/components/errors/NotFoundPage.tsx:18
 msgid "404 - Not Found"
 msgstr "404 - Not Found"
+
+#: src/features/viewEvent/components/Event/Description.tsx:13
+msgid "About"
+msgstr "About"
 
 #: src/features/profilePage/components/AccountInformationCard.tsx:26
 msgid "Account Information"
@@ -33,6 +52,10 @@ msgstr "Account Information"
 #: src/features/profilePage/components/ProfileOverviewCard.tsx:32
 msgid "Admin"
 msgstr "Admin"
+
+#: src/features/viewEvent/components/Event/AdminSection.tsx:12
+msgid "Administration"
+msgstr "Administration"
 
 #: src/features/registration/components/RegistrationForm.tsx:171
 msgid "Already have an account?"
@@ -44,6 +67,7 @@ msgid "email_unique"
 msgstr "An account with this email address already exists."
 
 #: src/features/queryEvents/components/Error.tsx:25
+#: src/features/viewEvent/components/Error.tsx:25
 msgid "An error occured"
 msgstr "An error occured"
 
@@ -51,6 +75,15 @@ msgstr "An error occured"
 #: src/lib/toast.ts:5
 msgid "An unexpected error occured."
 msgstr "An unexpected error occured."
+
+#: src/features/viewEvent/components/Event/Attendance.tsx:35
+msgid "Attendance"
+msgstr "Attendance"
+
+#: src/features/viewEvent/components/Event/Navigation.tsx:18
+#: src/features/viewEvent/components/EventNotFound.tsx:27
+msgid "Back to events"
+msgstr "Back to events"
 
 #: src/components/errors/ErrorPage.tsx:35
 #: src/components/errors/NotFoundPage.tsx:27
@@ -62,6 +95,10 @@ msgstr "Back to homepage"
 msgid "Bookings"
 msgstr "Bookings"
 
+#: src/features/viewEvent/components/Event/Attendance.tsx:81
+msgid "Cancel reservation"
+msgstr "Cancel reservation"
+
 #: src/features/registration/components/RegistrationForm.tsx:149
 msgid "Confirm password"
 msgstr "Confirm password"
@@ -72,6 +109,7 @@ msgstr "Create event"
 
 #: src/features/profilePage/components/AccountInformationCard.tsx:34
 #: src/features/queryEvents/components/SortSelect.tsx:26
+#: src/features/viewEvent/components/Event/Details.tsx:24
 msgid "Created"
 msgstr "Created"
 
@@ -79,9 +117,21 @@ msgstr "Created"
 msgid "Dark"
 msgstr "Dark"
 
+#: src/features/viewEvent/components/Event/AdminSection.tsx:24
+msgid "Delete event"
+msgstr "Delete event"
+
+#: src/features/viewEvent/components/Event/Details.tsx:19
+msgid "Details"
+msgstr "Details"
+
 #: src/features/login/components/LoginForm.tsx:117
 msgid "Don't have an account?"
 msgstr "Don't have an account?"
+
+#: src/features/viewEvent/components/Event/AdminSection.tsx:18
+msgid "Edit event"
+msgstr "Edit event"
 
 #: src/features/login/components/LoginForm.tsx:75
 #: src/features/profilePage/components/PersonalInformationCard.tsx:29
@@ -104,6 +154,10 @@ msgstr "Email is required."
 msgid "email_invalid"
 msgstr "Email must be a valid email address."
 
+#: src/features/viewEvent/components/Event/DateCards.tsx:28
+msgid "End"
+msgstr "End"
+
 #: src/features/queryEvents/components/SearchField.tsx:56
 msgid "Enter at least 2 characters."
 msgstr "Enter at least 2 characters."
@@ -111,6 +165,10 @@ msgstr "Enter at least 2 characters."
 #: src/features/login/components/LoginForm.tsx:61
 msgid "Enter your email and password below to login to your account"
 msgstr "Enter your email and password below to login to your account"
+
+#: src/features/viewEvent/components/Event/Attendance.tsx:93
+msgid "Event full"
+msgstr "Event full"
 
 #: src/components/layouts/header/NavigationMenu.tsx:25
 #: src/components/layouts/sidebar/AppSidebar.tsx:27
@@ -189,12 +247,20 @@ msgstr "Last updated"
 msgid "Light"
 msgstr "Light"
 
+#: src/features/viewEvent/components/Loader.tsx:20
+msgid "Loading the event"
+msgstr "Loading the event"
+
 #: src/components/layouts/header/Header.tsx:57
 #: src/features/login/components/LoginForm.tsx:59
 #: src/features/login/components/LoginForm.tsx:114
 #: src/features/registration/components/RegistrationForm.tsx:173
 msgid "Log in"
 msgstr "Log in"
+
+#: src/features/viewEvent/components/Event/Attendance.tsx:74
+msgid "Log in to reserve"
+msgstr "Log in to reserve"
 
 #: src/components/layouts/header/UserDropdown.tsx:58
 msgid "Log out"
@@ -211,6 +277,10 @@ msgstr "No event found"
 #: src/features/queryEvents/components/NoEventFound.tsx:33
 msgid "No events match your search. Try different keywords."
 msgstr "No events match your search. Try different keywords."
+
+#: src/features/viewEvent/components/Event/Organizer.tsx:17
+msgid "Organizer"
+msgstr "Organizer"
 
 #: src/features/login/components/LoginForm.tsx:92
 #: src/features/registration/components/RegistrationForm.tsx:129
@@ -241,9 +311,17 @@ msgstr "Password must not exceed 128 characters."
 msgid "Passwords do not match."
 msgstr "Passwords do not match."
 
+#: src/features/viewEvent/components/Event/Navigation.tsx:27
+msgid "Past Event"
+msgstr "Past Event"
+
 #: src/features/profilePage/components/PersonalInformationCard.tsx:20
 msgid "Personal Information"
 msgstr "Personal Information"
+
+#: src/features/viewEvent/components/Loader.tsx:23
+msgid "Please wait while we process your request. Do not refresh the page."
+msgstr "Please wait while we process your request. Do not refresh the page."
 
 #: src/features/queryEvents/components/Pagination.tsx:57
 msgid "Previous"
@@ -271,8 +349,17 @@ msgstr "Register here"
 msgid "Registration"
 msgstr "Registration"
 
+#: src/features/viewEvent/components/Event/Attendance.tsx:87
+msgid "Reserve"
+msgstr "Reserve"
+
+#: src/features/viewEvent/components/Event/Attendance.tsx:65
+msgid "Reserved spots"
+msgstr "Reserved spots"
+
 #: src/features/queryEvents/components/Error.tsx:37
 #: src/features/queryEvents/components/NoEventFound.tsx:45
+#: src/features/viewEvent/components/Error.tsx:37
 msgid "Retry"
 msgstr "Retry"
 
@@ -304,17 +391,26 @@ msgstr "Select Language"
 msgid "Something went wrong while loading events."
 msgstr "Something went wrong while loading events."
 
+#: src/features/viewEvent/components/Error.tsx:28
+msgid "Something went wrong while loading the event."
+msgstr "Something went wrong while loading the event."
+
 #: src/components/errors/ErrorPage.tsx:26
 msgid "Something went wrong while loading this page. Please try again later or return to the homepage."
 msgstr "Something went wrong while loading this page. Please try again later or return to the homepage."
 
 #: src/features/queryEvents/components/SortSelect.tsx:28
+#: src/features/viewEvent/components/Event/DateCards.tsx:19
 msgid "Start"
 msgstr "Start"
 
 #: src/components/ui/mode-toggle.tsx:35
 msgid "System"
 msgstr "System"
+
+#: src/features/viewEvent/components/EventNotFound.tsx:21
+msgid "The event you're looking for doesn't exist."
+msgstr "The event you're looking for doesn't exist."
 
 #: src/components/errors/NotFoundPage.tsx:21
 msgid "The page you're looking for doesn't exist."
@@ -336,6 +432,14 @@ msgstr "Title"
 #: src/lib/initializeApp.ts:18
 msgid "Unable to reach the server."
 msgstr "Unable to reach the server."
+
+#: src/features/viewEvent/components/Event/Navigation.tsx:23
+msgid "Upcoming"
+msgstr "Upcoming"
+
+#: src/features/viewEvent/components/Event/Details.tsx:32
+msgid "Updated"
+msgstr "Updated"
 
 #: src/features/profilePage/components/AccountInformationCard.tsx:33
 #: src/features/profilePage/components/ProfileOverviewCard.tsx:36
@@ -371,3 +475,7 @@ msgstr "You've successfully logged out!"
 #: src/features/registration/components/RegistrationForm.tsx:46
 msgid "Your account has been created successfully. You can now log in with your email and password."
 msgstr "Your account has been created successfully. You can now log in with your email and password."
+
+#: src/features/viewEvent/components/Event/Attendance.tsx:58
+msgid "Your reservation"
+msgstr "Your reservation"

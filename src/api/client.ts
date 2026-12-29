@@ -13,8 +13,13 @@ export const api = axios.create({
 api.interceptors.request.use(async (config) => {
   const { method } = config;
 
+  // Laravel also requires a CSRF token for QUERY requests, even though they are read-only.
   if (
-    (method === "post" || method === "put" || method === "patch" || method === "delete") &&
+    (method === "post" ||
+      method === "put" ||
+      method === "patch" ||
+      method === "delete" ||
+      method === "query") &&
     !Cookies.get("XSRF-TOKEN")
   ) {
     await getCsrfCookie();
