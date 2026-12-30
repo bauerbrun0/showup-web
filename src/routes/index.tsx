@@ -2,7 +2,7 @@ import { Trans } from "@lingui/react/macro";
 import { createFileRoute } from "@tanstack/react-router";
 import { useSelector } from "@tanstack/react-store";
 
-import { Button } from "@/components/ui/button";
+import { CreateEventDialog } from "@/features/createEvent/components/CreateEventDialog";
 import { EventList } from "@/features/queryEvents/components/EventList";
 import { appAtoms } from "@/stores/app";
 
@@ -17,11 +17,7 @@ function Home() {
         <h1 className="font-bold text-lg md:text-xl">
           <Trans>Events</Trans>
         </h1>
-        {user?.isAdmin && (
-          <Button>
-            <Trans>Create event</Trans>
-          </Button>
-        )}
+        {user?.isAdmin && <CreateEventDialog />}
       </div>
       <EventList />
     </div>

@@ -95,15 +95,43 @@ msgstr "Vissza a kezdőoldalra"
 msgid "Bookings"
 msgstr "Foglalások"
 
+#: src/features/createEvent/components/CreateEventDialog.tsx:252
+msgid "Cancel"
+msgstr "Mégsem"
+
 #: src/features/viewEvent/components/Event/Attendance.tsx:81
 msgid "Cancel reservation"
 msgstr "Lemondás"
+
+#: src/features/createEvent/components/CreateEventDialog.tsx:181
+msgid "Capacity"
+msgstr "Férőhely"
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:41
+msgid "capacity_min_1"
+msgstr "Férőhely minimum értéke 1."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:39
+msgid "capacity_required"
+msgstr "Férőhely megadása kötelező."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:40
+msgid "capacity_integer"
+msgstr "A férőhelynek számnak kell lennie."
 
 #: src/features/registration/components/RegistrationForm.tsx:149
 msgid "Confirm password"
 msgstr "Jelszó megerősítése"
 
-#: src/routes/index.tsx:22
+#: src/features/createEvent/components/CreateEventDialog.tsx:123
+msgid "Create a new event by filling in the event details below. Click Save when you're done."
+msgstr "Hozz létre egy új eseményt az alábbi adatok kitöltésével. Ha elkészültél, kattints a Mentés gombra."
+
+#: src/features/createEvent/components/CreateEventDialog.tsx:113
+#: src/features/createEvent/components/CreateEventDialog.tsx:120
 msgid "Create event"
 msgstr "Esemény létrehozása"
 
@@ -120,6 +148,30 @@ msgstr "Sötét"
 #: src/features/viewEvent/components/Event/AdminSection.tsx:24
 msgid "Delete event"
 msgstr "Esemény törlése"
+
+#: src/features/createEvent/components/CreateEventDialog.tsx:164
+msgid "Description"
+msgstr "Leírás"
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:29
+msgid "description_required"
+msgstr "A leírás megadása kötelező."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:31
+msgid "description_min_10"
+msgstr "A leírásnak legalább 10 karakter hosszúnak kell lennie."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:30
+msgid "description_string"
+msgstr "A leírásnak szövegnek kell lennie."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:32
+msgid "description_max_5000"
+msgstr "A leírás maximum 5000 karakter hosszú lehet."
 
 #: src/features/viewEvent/components/Event/Details.tsx:19
 msgid "Details"
@@ -154,9 +206,24 @@ msgstr "E-mail megadása kötelező."
 msgid "email_invalid"
 msgstr "Hibás e-mail cím."
 
+#: src/features/createEvent/components/CreateEventDialog.tsx:230
 #: src/features/viewEvent/components/Event/DateCards.tsx:28
 msgid "End"
 msgstr "Befejezés"
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:46
+msgid "end_required"
+msgstr "A befejezés megadása kötelező"
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:47
+msgid "end_date"
+msgstr "A befejezésnek dátumnak kell lennie."
+
+#: src/features/createEvent/components/CreateEventDialog.tsx:199
+msgid "Enter 0 or leave it empty for unlimited spots."
+msgstr "Korlátlan férőhely esetén adj meg 0-t, vagy hagyd üresen."
 
 #: src/features/queryEvents/components/SearchField.tsx:56
 msgid "Enter at least 2 characters."
@@ -166,9 +233,43 @@ msgstr "Adj meg legalább 2 karaktert!"
 msgid "Enter your email and password below to login to your account"
 msgstr "Add meg az e-mail-címedet és a jelszavadat a bejelentkezéshez!"
 
+#. placeholder {0}: event.title
+#: src/features/createEvent/components/CreateEventDialog.tsx:88
+msgid "Event {0} created!"
+msgstr "Esemény {0} létrehozva!"
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:48
+msgid "end_after_or_equal"
+msgstr "Az esemény befejezési dátumának későbbinek kell lennie, mint a kezdési dátumnak."
+
 #: src/features/viewEvent/components/Event/Attendance.tsx:93
 msgid "Event full"
 msgstr "Nincs szabad hely"
+
+#: src/features/createEvent/components/CreateEventDialog.tsx:132
+msgid "Event name"
+msgstr "Eseménynév"
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:24
+msgid "title_required"
+msgstr "Az eseménynév megadása kötelező"
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:26
+msgid "title_min_3"
+msgstr "Az eseménynévnek legalább 3 karakter hosszúnak kell lennie."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:25
+msgid "title_string"
+msgstr "Az eseménynévnek szövegnek kell lennie."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:27
+msgid "title_max_100"
+msgstr "Az eseménynév maximum 100 karakter hosszú lehet."
 
 #: src/components/layouts/header/NavigationMenu.tsx:25
 #: src/components/layouts/sidebar/AppSidebar.tsx:27
@@ -251,6 +352,30 @@ msgstr "Világos"
 msgid "Loading the event"
 msgstr "Esemény betöltése"
 
+#: src/features/createEvent/components/CreateEventDialog.tsx:148
+msgid "Location"
+msgstr "Helyszín"
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:34
+msgid "location_required"
+msgstr "A helyszín megadása kötelező."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:36
+msgid "location_min_2"
+msgstr "A helyszínnek legalább 2 karakter hosszúnak kell lennie."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:35
+msgid "location_string"
+msgstr "A helyszínnek szövegnek kell lennie."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:37
+msgid "location_max_255"
+msgstr "A helyszín maximum 255 karakter hosszú lehet."
+
 #: src/components/layouts/header/Header.tsx:57
 #: src/features/login/components/LoginForm.tsx:59
 #: src/features/login/components/LoginForm.tsx:114
@@ -262,7 +387,7 @@ msgstr "Bejelentkezés"
 msgid "Log in to reserve"
 msgstr "Jelentkezz be a foglaláshoz"
 
-#: src/components/layouts/header/UserDropdown.tsx:58
+#: src/components/layouts/header/UserDropdown.tsx:61
 msgid "Log out"
 msgstr "Kijelentkezés"
 
@@ -327,7 +452,7 @@ msgstr "Kérjük, várjon, amíg feldolgozzuk a kérését. Ne frissítse az old
 msgid "Previous"
 msgstr "Előző"
 
-#: src/components/layouts/header/UserDropdown.tsx:53
+#: src/components/layouts/header/UserDropdown.tsx:56
 #: src/features/profilePage/components/ProfilePage.tsx:17
 msgid "Profile"
 msgstr "Profil"
@@ -367,6 +492,10 @@ msgstr "Újra"
 msgid "Role"
 msgstr "Szerepkör"
 
+#: src/features/createEvent/components/CreateEventDialog.tsx:257
+msgid "Save"
+msgstr "Mentés"
+
 #: src/features/queryEvents/components/SearchField.tsx:50
 msgid "Search"
 msgstr "Keresés"
@@ -382,6 +511,10 @@ msgstr "Alább megtekintheted a fiókod adatait."
 #: src/features/profilePage/components/PersonalInformationCard.tsx:23
 msgid "See your personal details below."
 msgstr "Alább megtekintheted a személyes adataidat."
+
+#: src/components/DateTimePicker.tsx:37
+msgid "Select date"
+msgstr "Dátum megadása"
 
 #: src/components/layouts/header/LanguageSelect.tsx:42
 msgid "Select Language"
@@ -399,10 +532,21 @@ msgstr "Hiba történt az esemény betöltése közben."
 msgid "Something went wrong while loading this page. Please try again later or return to the homepage."
 msgstr "Hiba történt az oldal betöltése közben. Kérjük, próbáld meg később újra, vagy térj vissza a főoldalra."
 
+#: src/features/createEvent/components/CreateEventDialog.tsx:212
 #: src/features/queryEvents/components/SortSelect.tsx:28
 #: src/features/viewEvent/components/Event/DateCards.tsx:19
 msgid "Start"
 msgstr "Kezdés"
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:43
+msgid "start_required"
+msgstr "A kezdés megadása kötelező."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:44
+msgid "start_date"
+msgstr "A kezdésnek dátumnak kell lennie."
 
 #: src/components/ui/mode-toggle.tsx:35
 msgid "System"
@@ -468,7 +612,7 @@ msgstr "Be kell jelentkezned az oldal eléréséhez!"
 msgid "You must confirm your password."
 msgstr "Add meg újra a jelszót."
 
-#: src/components/layouts/header/UserDropdown.tsx:29
+#: src/components/layouts/header/UserDropdown.tsx:32
 msgid "You've successfully logged out!"
 msgstr "Sikeres kijelentkezés."
 

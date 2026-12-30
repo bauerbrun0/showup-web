@@ -95,15 +95,43 @@ msgstr "Back to homepage"
 msgid "Bookings"
 msgstr "Bookings"
 
+#: src/features/createEvent/components/CreateEventDialog.tsx:252
+msgid "Cancel"
+msgstr "Cancel"
+
 #: src/features/viewEvent/components/Event/Attendance.tsx:81
 msgid "Cancel reservation"
 msgstr "Cancel reservation"
+
+#: src/features/createEvent/components/CreateEventDialog.tsx:181
+msgid "Capacity"
+msgstr "Capacity"
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:41
+msgid "capacity_min_1"
+msgstr "Capacity has to be at least 1."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:39
+msgid "capacity_required"
+msgstr "Capacity is required."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:40
+msgid "capacity_integer"
+msgstr "Capacity must be a number."
 
 #: src/features/registration/components/RegistrationForm.tsx:149
 msgid "Confirm password"
 msgstr "Confirm password"
 
-#: src/routes/index.tsx:22
+#: src/features/createEvent/components/CreateEventDialog.tsx:123
+msgid "Create a new event by filling in the event details below. Click Save when you're done."
+msgstr "Create a new event by filling in the event details below. Click Save when you're done."
+
+#: src/features/createEvent/components/CreateEventDialog.tsx:113
+#: src/features/createEvent/components/CreateEventDialog.tsx:120
 msgid "Create event"
 msgstr "Create event"
 
@@ -120,6 +148,30 @@ msgstr "Dark"
 #: src/features/viewEvent/components/Event/AdminSection.tsx:24
 msgid "Delete event"
 msgstr "Delete event"
+
+#: src/features/createEvent/components/CreateEventDialog.tsx:164
+msgid "Description"
+msgstr "Description"
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:29
+msgid "description_required"
+msgstr "Description is required."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:31
+msgid "description_min_10"
+msgstr "Description must be at least 10 characters long."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:30
+msgid "description_string"
+msgstr "Description must be text."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:32
+msgid "description_max_5000"
+msgstr "Description must not exceed 5000 characters."
 
 #: src/features/viewEvent/components/Event/Details.tsx:19
 msgid "Details"
@@ -154,9 +206,24 @@ msgstr "Email is required."
 msgid "email_invalid"
 msgstr "Email must be a valid email address."
 
+#: src/features/createEvent/components/CreateEventDialog.tsx:230
 #: src/features/viewEvent/components/Event/DateCards.tsx:28
 msgid "End"
 msgstr "End"
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:46
+msgid "end_required"
+msgstr "End is required."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:47
+msgid "end_date"
+msgstr "End must be a date."
+
+#: src/features/createEvent/components/CreateEventDialog.tsx:199
+msgid "Enter 0 or leave it empty for unlimited spots."
+msgstr "Enter 0 or leave it empty for unlimited spots."
 
 #: src/features/queryEvents/components/SearchField.tsx:56
 msgid "Enter at least 2 characters."
@@ -166,9 +233,43 @@ msgstr "Enter at least 2 characters."
 msgid "Enter your email and password below to login to your account"
 msgstr "Enter your email and password below to login to your account"
 
+#. placeholder {0}: event.title
+#: src/features/createEvent/components/CreateEventDialog.tsx:88
+msgid "Event {0} created!"
+msgstr "Event {0} created!"
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:48
+msgid "end_after_or_equal"
+msgstr "Event end date must be after the start date."
+
 #: src/features/viewEvent/components/Event/Attendance.tsx:93
 msgid "Event full"
 msgstr "Event full"
+
+#: src/features/createEvent/components/CreateEventDialog.tsx:132
+msgid "Event name"
+msgstr "Event name"
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:24
+msgid "title_required"
+msgstr "Event name is required."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:26
+msgid "title_min_3"
+msgstr "Event name must be at least 3 characters long."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:25
+msgid "title_string"
+msgstr "Event name must be text."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:27
+msgid "title_max_100"
+msgstr "Event name must not exceed 100 characters."
 
 #: src/components/layouts/header/NavigationMenu.tsx:25
 #: src/components/layouts/sidebar/AppSidebar.tsx:27
@@ -251,6 +352,30 @@ msgstr "Light"
 msgid "Loading the event"
 msgstr "Loading the event"
 
+#: src/features/createEvent/components/CreateEventDialog.tsx:148
+msgid "Location"
+msgstr "Location"
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:34
+msgid "location_required"
+msgstr "Location is required."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:36
+msgid "location_min_2"
+msgstr "Location must be at least 2 characters long."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:35
+msgid "location_string"
+msgstr "Location must be text."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:37
+msgid "location_max_255"
+msgstr "Location must not exceed 255 characters."
+
 #: src/components/layouts/header/Header.tsx:57
 #: src/features/login/components/LoginForm.tsx:59
 #: src/features/login/components/LoginForm.tsx:114
@@ -262,7 +387,7 @@ msgstr "Log in"
 msgid "Log in to reserve"
 msgstr "Log in to reserve"
 
-#: src/components/layouts/header/UserDropdown.tsx:58
+#: src/components/layouts/header/UserDropdown.tsx:61
 msgid "Log out"
 msgstr "Log out"
 
@@ -327,7 +452,7 @@ msgstr "Please wait while we process your request. Do not refresh the page."
 msgid "Previous"
 msgstr "Previous"
 
-#: src/components/layouts/header/UserDropdown.tsx:53
+#: src/components/layouts/header/UserDropdown.tsx:56
 #: src/features/profilePage/components/ProfilePage.tsx:17
 msgid "Profile"
 msgstr "Profile"
@@ -367,6 +492,10 @@ msgstr "Retry"
 msgid "Role"
 msgstr "Role"
 
+#: src/features/createEvent/components/CreateEventDialog.tsx:257
+msgid "Save"
+msgstr "Save"
+
 #: src/features/queryEvents/components/SearchField.tsx:50
 msgid "Search"
 msgstr "Search"
@@ -382,6 +511,10 @@ msgstr "See your account information below."
 #: src/features/profilePage/components/PersonalInformationCard.tsx:23
 msgid "See your personal details below."
 msgstr "See your personal details below."
+
+#: src/components/DateTimePicker.tsx:37
+msgid "Select date"
+msgstr "Select date"
 
 #: src/components/layouts/header/LanguageSelect.tsx:42
 msgid "Select Language"
@@ -399,10 +532,21 @@ msgstr "Something went wrong while loading the event."
 msgid "Something went wrong while loading this page. Please try again later or return to the homepage."
 msgstr "Something went wrong while loading this page. Please try again later or return to the homepage."
 
+#: src/features/createEvent/components/CreateEventDialog.tsx:212
 #: src/features/queryEvents/components/SortSelect.tsx:28
 #: src/features/viewEvent/components/Event/DateCards.tsx:19
 msgid "Start"
 msgstr "Start"
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:43
+msgid "start_required"
+msgstr "Start is required."
+
+#. js-lingui-explicit-id
+#: src/i18n/messages.ts:44
+msgid "start_date"
+msgstr "Start must be a date."
 
 #: src/components/ui/mode-toggle.tsx:35
 msgid "System"
@@ -468,7 +612,7 @@ msgstr "You have to log in to access this page!"
 msgid "You must confirm your password."
 msgstr "You must confirm your password."
 
-#: src/components/layouts/header/UserDropdown.tsx:29
+#: src/components/layouts/header/UserDropdown.tsx:32
 msgid "You've successfully logged out!"
 msgstr "You've successfully logged out!"
 
