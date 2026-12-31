@@ -42,7 +42,7 @@ export function CreateEventDialog() {
   const [title, setTitle] = useState("");
   const [location, setLocation] = useState("");
   const [description, setDescription] = useState("");
-  const [capacity, setCapacity] = useState<number | undefined>(undefined);
+  const [capacity, setCapacity] = useState<number | undefined>(0);
   const [startDate, setStartDate] = useState<Date | undefined>(undefined);
   const [startTime, setStartTime] = useState("");
   const [endDate, setEndDate] = useState<Date | undefined>(undefined);
