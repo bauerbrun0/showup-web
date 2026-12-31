@@ -1,8 +1,10 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAtom } from "@tanstack/react-store";
 import { useState } from "react";
 import { toast } from "sonner";
+
+import type { Event } from "@/api/schemas/event";
 
 import { combineDateAndTime, DateTimePicker } from "@/components/DateTimePicker";
 import { Button } from "@/components/ui/button";
@@ -25,14 +27,14 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { pageAtom } from "@/features/queryEvents/store";
 import { showUnexpectedErrorToast } from "@/lib/toast";
 
-import type { CreateEventValidationErrors } from "../validationErrorSchema";
+import type { CreateEventValidationErrors } from "../schemas";
 
 import { createEvent, getCreateEventValidationErrors } from "../request";
 
 export function CreateEventDialog() {
   const { i18n, t } = useLingui();
-
   const queryClient = useQueryClient();
+
   const [page, setPage] = useAtom(pageAtom);
 
   const [open, setOpen] = useState(false);
@@ -46,7 +48,42 @@ export function CreateEventDialog() {
   const [endDate, setEndDate] = useState<Date | undefined>(undefined);
   const [endTime, setEndTime] = useState("");
 
-  const [loading, setLoading] = useState(false);
+  const [validationErrors, setValidationErrors] = useState<CreateEventValidationErrors>({});
+
+  const mutation = useMutation({
+    mutationFn: async () => {
+      clearValidationErrors();
+
+      return await createEvent({
+        title,
+        location,
+        description,
+        capacity: capacity || null,
+        start: combineDateAndTime(startDate, startTime),
+        end: combineDateAndTime(endDate, endTime),
+      });
+    },
+    onSuccess: (newEvent: Event) => {
+      if (page !== 1) {
+        setPage(1); // this will also trigger a refetch
+      } else {
+        queryClient.invalidateQueries({ queryKey: ["events"] });
+      }
+
+      setOpen(false);
+      clearFields();
+      toast.success(t`Event ${newEvent.title} created!`);
+    },
+    onError: (error: Error) => {
+      const validationErrors = getCreateEventValidationErrors(error);
+      if (validationErrors) {
+        setValidationErrors(validationErrors);
+        return;
+      }
+
+      showUnexpectedErrorToast(error);
+    },
+  });
 
   function clearFields() {
     setTitle("");
@@ -59,45 +96,8 @@ export function CreateEventDialog() {
     setEndTime("");
   }
 
-  const [validationErrors, setValidationErrors] = useState<CreateEventValidationErrors>({});
-
   function clearValidationErrors() {
     setValidationErrors({});
-  }
-
-  async function onCreate() {
-    clearValidationErrors();
-    setLoading(true);
-    try {
-      const event = await createEvent({
-        title,
-        location,
-        description,
-        capacity,
-        start: combineDateAndTime(startDate, startTime),
-        end: combineDateAndTime(endDate, endTime),
-      });
-
-      if (page !== 1) {
-        setPage(1); // this will also trigger a refetch
-      } else {
-        queryClient.invalidateQueries({ queryKey: ["events"] });
-      }
-
-      setOpen(false);
-      clearFields();
-      toast.success(t`Event ${event.title} created!`);
-    } catch (error: unknown) {
-      const validationErrors = getCreateEventValidationErrors(error);
-      if (validationErrors) {
-        setValidationErrors(validationErrors);
-        return;
-      }
-
-      showUnexpectedErrorToast(error);
-    } finally {
-      setLoading(false);
-    }
   }
 
   return (
@@ -107,7 +107,7 @@ export function CreateEventDialog() {
         noValidate
         onSubmit={(e) => {
           e.preventDefault();
-          onCreate();
+          mutation.mutate();
         }}
       >
         <DialogTrigger
@@ -256,9 +256,9 @@ export function CreateEventDialog() {
                 </Button>
               }
             />
-            <Button type="submit" form="create-event" disabled={loading}>
+            <Button type="submit" form="create-event" disabled={mutation.isPending}>
               <Trans>Save</Trans>
-              {loading && <Spinner />}
+              {mutation.isPending && <Spinner />}
             </Button>
           </DialogFooter>
         </DialogContent>

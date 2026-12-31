@@ -4,38 +4,22 @@ import type { Event } from "@/api/schemas/event";
 
 import { api } from "@/api/client";
 
-import type { CreateEventValidationErrors } from "./validationErrorSchema";
+import type { CreateEventValidationErrors } from "./schemas";
 
-import { createEventResponseSchema } from "./responseSchema";
-import { createEventValidationErrorSchema } from "./validationErrorSchema";
+import { createEventResponseSchema, createEventValidationErrorSchema } from "./schemas";
 
 interface CreateEventOptions {
   title: string;
   location: string;
   description: string;
-  capacity: number | undefined;
-  start: Date | undefined;
-  end: Date | undefined;
+  capacity: number | null;
+  start: Date | null;
+  end: Date | null;
 }
 
-export async function createEvent({
-  title,
-  location,
-  description,
-  capacity,
-  start,
-  end,
-}: CreateEventOptions): Promise<Event> {
-  const response = await api.post("/api/v1/events", {
-    title,
-    location,
-    description,
-    capacity: capacity ? capacity : null,
-    start: start ?? null,
-    end: end ?? null,
-  });
-  const result = createEventResponseSchema.parse(response.data);
-  return result.data;
+export async function createEvent(opts: CreateEventOptions): Promise<Event> {
+  const response = await api.post("/api/v1/events", opts);
+  return createEventResponseSchema.parse(response.data).data;
 }
 
 export function getCreateEventValidationErrors(error: unknown): CreateEventValidationErrors | null {
