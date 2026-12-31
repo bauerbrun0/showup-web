@@ -1,13 +1,17 @@
 import { useLingui } from "@lingui/react/macro";
 import { Trans } from "@lingui/react/macro";
+import { useMutation } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
+
+import type { User } from "@/api/schemas/user";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { Spinner } from "@/components/ui/spinner";
 import { showUnexpectedErrorToast } from "@/lib/toast";
 
 import type { RegistrationValidationErrors } from "../registrationValidationErrorSchema";
@@ -25,35 +29,34 @@ export function RegistrationForm() {
   const [passwordConfirmation, setPasswordConfirmation] = useState("");
 
   const [validationErrors, setValidationErrors] = useState<RegistrationValidationErrors>({});
-  const passwordConfirmationError = useMemo(
-    () => validationErrors.password?.includes("password_confirmed") ?? false,
-    [validationErrors],
-  );
-  const onlyPasswordConfirmationError = useMemo(
-    () => passwordConfirmationError && validationErrors.password?.length === 1,
-    [validationErrors, passwordConfirmationError],
-  );
+  const passwordConfirmationError =
+    validationErrors.password?.includes("password_confirmed") ?? false;
+  const onlyPasswordConfirmationError =
+    passwordConfirmationError && validationErrors.password?.length === 1;
 
-  function clearValidationErrors() {
-    setValidationErrors({});
-  }
-
-  async function onRegister() {
-    clearValidationErrors();
-    try {
-      const user = await register({ email, firstName, lastName, password, passwordConfirmation });
+  const mutation = useMutation({
+    mutationFn: async () => {
+      clearValidationErrors();
+      return await register({ email, firstName, lastName, password, passwordConfirmation });
+    },
+    onSuccess: (user: User) => {
       toast.success(t`Welcome, ${user.firstName}!`, {
         description: t`Your account has been created successfully. You can now log in with your email and password.`,
       });
       navigate({ to: "/login" });
-    } catch (error: unknown) {
+    },
+    onError: (error: Error) => {
       const validationErrors = getRegistrationValidationErrors(error);
       if (validationErrors) {
         setValidationErrors(validationErrors);
         return;
       }
       showUnexpectedErrorToast(error);
-    }
+    },
+  });
+
+  function clearValidationErrors() {
+    setValidationErrors({});
   }
 
   return (
@@ -69,7 +72,7 @@ export function RegistrationForm() {
           noValidate
           onSubmit={(e) => {
             e.preventDefault();
-            onRegister();
+            mutation.mutate();
           }}
         >
           <FieldGroup>
@@ -157,14 +160,18 @@ export function RegistrationForm() {
               />
               {passwordConfirmationError && (
                 <FieldDescription>
-                  {passwordConfirmation === "" && <Trans>You must confirm your password.</Trans>}
-                  {passwordConfirmation !== "" && <Trans>Passwords do not match.</Trans>}
+                  {passwordConfirmation === "" ? (
+                    <Trans>You must confirm your password.</Trans>
+                  ) : (
+                    <Trans>Passwords do not match.</Trans>
+                  )}
                 </FieldDescription>
               )}
             </Field>
             <Field>
-              <Button type="submit">
+              <Button type="submit" disabled={mutation.isPending}>
                 <Trans>Register</Trans>
+                {mutation.isPending && <Spinner />}
               </Button>
             </Field>
             <FieldDescription className="text-center">
