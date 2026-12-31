@@ -1,5 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import { Trans } from "@lingui/react/macro";
+import { useMutation } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -8,10 +9,11 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { Spinner } from "@/components/ui/spinner";
 import { fetchAndStoreAuthenticatedUser } from "@/features/getAuthenticatedUser/fetchAndStoreUser";
 import { showUnexpectedErrorToast } from "@/lib/toast";
 
-import type { LoginValidationErrors } from "../loginValidationErrorSchema";
+import type { LoginValidationErrors } from "../schema";
 
 import { getLoginValidationErrors, isWrongCredentialsError, login } from "../request";
 
@@ -25,19 +27,17 @@ export function LoginForm() {
   const [validationErrors, setValidationErrors] = useState<LoginValidationErrors>({});
   const [credentialsWrong, setCredentialsWrong] = useState(false);
 
-  function clearValidationErrors() {
-    setValidationErrors({});
-    setCredentialsWrong(false);
-  }
-
-  async function onLogin() {
-    clearValidationErrors();
-    try {
+  const mutation = useMutation({
+    mutationFn: async () => {
+      clearValidationErrors();
       await login(email, password);
+    },
+    onSuccess: async () => {
       const user = await fetchAndStoreAuthenticatedUser();
       toast.success(t`Welcome back, ${user.firstName}!`);
       navigate({ to: "/" });
-    } catch (error: unknown) {
+    },
+    onError: (error: Error) => {
       if (isWrongCredentialsError(error)) {
         setCredentialsWrong(true);
         return;
@@ -50,7 +50,12 @@ export function LoginForm() {
       }
 
       showUnexpectedErrorToast(error);
-    }
+    },
+  });
+
+  function clearValidationErrors() {
+    setValidationErrors({});
+    setCredentialsWrong(false);
   }
 
   return (
@@ -66,7 +71,7 @@ export function LoginForm() {
           noValidate
           onSubmit={(e) => {
             e.preventDefault();
-            onLogin();
+            mutation.mutate();
           }}
         >
           <FieldGroup>
@@ -110,8 +115,9 @@ export function LoginForm() {
               )}
             </Field>
             <Field>
-              <Button type="submit">
+              <Button type="submit" disabled={mutation.isPending}>
                 <Trans>Log in</Trans>
+                {mutation.isPending && <Spinner />}
               </Button>
               <FieldDescription className="text-center">
                 <Trans>Don't have an account?</Trans>{" "}
