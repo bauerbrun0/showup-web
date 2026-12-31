@@ -1,8 +1,9 @@
 import { api } from "@/api/client";
 
+import type { QueryEventsResponse } from "./schema";
 import type { PageSize, SortBy, SortDirection } from "./types";
 
-import { queryEventsResponseSchema, type QueryEventsResponse } from "./responseSchema";
+import { queryEventsResponseSchema } from "./schema";
 
 interface QueryEventsOptions {
   page?: number;
