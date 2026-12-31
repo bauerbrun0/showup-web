@@ -1,9 +1,8 @@
 import { Trans } from "@lingui/react/macro";
-import { TrashIcon } from "lucide-react";
 
 import type { Event } from "@/api/schemas/event";
 
-import { Button } from "@/components/ui/button";
+import { DeleteEventDialog } from "@/features/deleteEvent/components/DeleteEventDialog";
 import { EditEventDialog } from "@/features/editEvent/components/EditEventDialog";
 
 import { SectionHeading } from "./SectionHeading";
@@ -20,12 +19,7 @@ export function AdminSection({ event }: Props) {
       </SectionHeading>
       <div className="flex flex-col gap-3">
         <EditEventDialog event={event} />
-        <Button variant="destructive" className="flex items-center gap-3 cursor-pointer">
-          <TrashIcon />
-          <span>
-            <Trans>Delete event</Trans>
-          </span>
-        </Button>
+        <DeleteEventDialog event={event} />
       </div>
     </div>
   );
