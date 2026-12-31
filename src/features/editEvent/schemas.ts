@@ -1,5 +1,10 @@
 import { z } from "zod";
 
+import { eventSchema } from "@/api/schemas/event";
+import { wrapResponseSchema } from "@/api/schemas/utils";
+
+export const editEventResponseSchema = wrapResponseSchema(eventSchema);
+
 export const editEventValidationErrorSchema = z.object({
   errors: z.object({
     title: z

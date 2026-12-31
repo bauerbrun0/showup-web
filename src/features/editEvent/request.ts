@@ -3,11 +3,11 @@ import { isAxiosError } from "axios";
 import type { Event } from "@/api/schemas/event";
 
 import { api } from "@/api/client";
+import { removeUndefined } from "@/lib/removeUndefined";
 
-import type { EditEventValidationErrors } from "./validationErrorSchema";
+import type { EditEventValidationErrors } from "./schemas";
 
-import { editEventResponseSchema } from "./responseSchema";
-import { editEventValidationErrorSchema } from "./validationErrorSchema";
+import { editEventResponseSchema, editEventValidationErrorSchema } from "./schemas";
 
 interface EditEventOptions {
   id: number;
@@ -19,26 +19,10 @@ interface EditEventOptions {
   end?: Date | null;
 }
 
-export async function editEvent(opts: EditEventOptions): Promise<Event> {
-  const body: {
-    title?: string;
-    location?: string;
-    description?: string;
-    capacity?: number | null;
-    start?: Date | null;
-    end?: Date | null;
-  } = {};
-
-  if (opts.title !== undefined) body.title = opts.title;
-  if (opts.location !== undefined) body.location = opts.location;
-  if (opts.description !== undefined) body.description = opts.description;
-  if (opts.capacity !== undefined) body.capacity = opts.capacity;
-  if (opts.start !== undefined) body.start = opts.start;
-  if (opts.end !== undefined) body.end = opts.end;
-
-  const response = await api.patch(`/api/v1/events/${opts.id}`, body);
-  const result = editEventResponseSchema.parse(response.data);
-  return result.data;
+export async function editEvent({ id, ...fields }: EditEventOptions): Promise<Event> {
+  const body = removeUndefined(fields);
+  const response = await api.patch(`/api/v1/events/${id}`, body);
+  return editEventResponseSchema.parse(response.data).data;
 }
 
 export function getEditEventValidationErrors(error: unknown): EditEventValidationErrors | null {

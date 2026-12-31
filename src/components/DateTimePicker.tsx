@@ -65,8 +65,8 @@ export function DateTimePicker({ id, date, setDate, time, setTime, invalid = fal
   );
 }
 
-export function combineDateAndTime(date: Date | undefined, time: string): Date | undefined {
-  if (!date || !time) return undefined;
+export function combineDateAndTime(date: Date | undefined, time: string): Date | null {
+  if (!date || !time) return null;
 
   const [hours, minutes, seconds] = time.split(":").map(Number);
 

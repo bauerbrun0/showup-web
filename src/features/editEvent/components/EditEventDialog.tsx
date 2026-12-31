@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { EditIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -24,9 +24,10 @@ import { Label } from "@/components/ui/label";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { getUpdatedValue } from "@/lib/getUpdatedValue";
 import { showUnexpectedErrorToast } from "@/lib/toast";
 
-import type { EditEventValidationErrors } from "../validationErrorSchema";
+import type { EditEventValidationErrors } from "../schemas";
 
 import { editEvent, getEditEventValidationErrors } from "../request";
 
@@ -36,6 +37,7 @@ interface Props {
 
 export function EditEventDialog({ event }: Props) {
   const { i18n, t } = useLingui();
+  const queryClient = useQueryClient();
 
   const shortTimeFormatter = new Intl.DateTimeFormat("en", {
     hour: "2-digit",
@@ -43,8 +45,6 @@ export function EditEventDialog({ event }: Props) {
     second: "2-digit",
     hour12: false,
   });
-
-  const queryClient = useQueryClient();
 
   const [open, setOpen] = useState(false);
 
@@ -57,12 +57,48 @@ export function EditEventDialog({ event }: Props) {
   const [endDate, setEndDate] = useState<Date | undefined>(event.end);
   const [endTime, setEndTime] = useState(shortTimeFormatter.format(event.end));
 
-  const [loading, setLoading] = useState(false);
+  const [validationErrors, setValidationErrors] = useState<EditEventValidationErrors>({});
+  const [emptyBodyTooltipOpen, setEmptyBodyTooltipOpen] = useState(false);
 
   useEffect(() => {
     resetFields();
     clearValidationErrors();
   }, [event]);
+
+  const mutation = useMutation({
+    mutationFn: async () => {
+      clearValidationErrors();
+      const newStart = combineDateAndTime(startDate, startTime);
+      const newEnd = combineDateAndTime(endDate, endTime);
+
+      return await editEvent({
+        id: event.id,
+        title: getUpdatedValue(title, event.title),
+        location: getUpdatedValue(location, event.location),
+        description: getUpdatedValue(description, event.description),
+        capacity: getUpdatedValue(capacity || null, event.capacity),
+        start: getUpdatedValue(newStart, event.start),
+        end: getUpdatedValue(newEnd, event.end),
+      });
+    },
+    onSuccess: (updatedEvent: Event) => {
+      queryClient.invalidateQueries({ queryKey: ["event"] });
+      setOpen(false);
+      toast.success(t`Event ${updatedEvent.title} edited!`);
+    },
+    onError: (error: Error) => {
+      const validationErrors = getEditEventValidationErrors(error);
+      if (validationErrors) {
+        setValidationErrors(validationErrors);
+        if (validationErrors.body) {
+          setEmptyBodyTooltipOpen(true);
+        }
+        return;
+      }
+
+      showUnexpectedErrorToast(error);
+    },
+  });
 
   function resetFields() {
     setTitle(event.title);
@@ -75,59 +111,9 @@ export function EditEventDialog({ event }: Props) {
     setEndTime(shortTimeFormatter.format(event.end));
   }
 
-  const [validationErrors, setValidationErrors] = useState<EditEventValidationErrors>({});
-  const [emptyBodyTooltipOpen, setEmptyBodyTooltipOpen] = useState(false);
-
   function clearValidationErrors() {
     setValidationErrors({});
     setEmptyBodyTooltipOpen(false);
-  }
-
-  async function onEdit() {
-    clearValidationErrors();
-    setLoading(true);
-    try {
-      const newStart = combineDateAndTime(startDate, startTime);
-      const newEnd = combineDateAndTime(endDate, endTime);
-
-      const updatedEvent = await editEvent({
-        id: event.id,
-        title: title !== event.title ? title : undefined,
-        location: location !== event.location ? location : undefined,
-        description: description !== event.description ? description : undefined,
-        capacity: capacity !== event.capacity ? capacity || null : undefined,
-        start:
-          newStart === undefined
-            ? null
-            : newStart.getTime() !== event.start.getTime()
-              ? newStart
-              : undefined,
-        end:
-          newEnd === undefined
-            ? null
-            : newEnd.getTime() !== event.end.getTime()
-              ? newEnd
-              : undefined,
-      });
-
-      queryClient.invalidateQueries({ queryKey: ["event"] });
-
-      setOpen(false);
-      toast.success(t`Event ${updatedEvent.title} edited!`);
-    } catch (error: unknown) {
-      const validationErrors = getEditEventValidationErrors(error);
-      if (validationErrors) {
-        setValidationErrors(validationErrors);
-        if (validationErrors.body) {
-          setEmptyBodyTooltipOpen(true);
-        }
-        return;
-      }
-
-      showUnexpectedErrorToast(error);
-    } finally {
-      setLoading(false);
-    }
   }
 
   return (
@@ -137,7 +123,7 @@ export function EditEventDialog({ event }: Props) {
         noValidate
         onSubmit={(e) => {
           e.preventDefault();
-          onEdit();
+          mutation.mutate();
         }}
       >
         <DialogTrigger
@@ -291,9 +277,9 @@ export function EditEventDialog({ event }: Props) {
             <Tooltip open={emptyBodyTooltipOpen}>
               <TooltipTrigger
                 render={
-                  <Button type="submit" form="edit-event" disabled={loading}>
+                  <Button type="submit" form="edit-event" disabled={mutation.isPending}>
                     <Trans>Save</Trans>
-                    {loading && <Spinner />}
+                    {mutation.isPending && <Spinner />}
                   </Button>
                 }
               />
