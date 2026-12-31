@@ -14,7 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { showUnexpectedErrorToast } from "@/lib/toast";
 
-import type { RegistrationValidationErrors } from "../registrationValidationErrorSchema";
+import type { RegistrationValidationErrors } from "../schemas";
 
 import { getRegistrationValidationErrors, register } from "../request";
 

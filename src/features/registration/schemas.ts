@@ -1,5 +1,10 @@
 import { z } from "zod";
 
+import { userSchema } from "@/api/schemas/user";
+import { wrapResponseSchema } from "@/api/schemas/utils";
+
+export const registrationResponseSchema = wrapResponseSchema(userSchema);
+
 export const registrationValidationErrorSchema = z.object({
   errors: z
     .object({
