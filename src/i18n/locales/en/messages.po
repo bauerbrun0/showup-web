@@ -53,7 +53,7 @@ msgstr "Account Information"
 msgid "Admin"
 msgstr "Admin"
 
-#: src/features/viewEvent/components/Event/AdminSection.tsx:12
+#: src/features/viewEvent/components/Event/AdminSection.tsx:19
 msgid "Administration"
 msgstr "Administration"
 
@@ -95,7 +95,8 @@ msgstr "Back to homepage"
 msgid "Bookings"
 msgstr "Bookings"
 
-#: src/features/createEvent/components/CreateEventDialog.tsx:252
+#: src/features/createEvent/components/CreateEventDialog.tsx:255
+#: src/features/editEvent/components/EditEventDialog.tsx:287
 msgid "Cancel"
 msgstr "Cancel"
 
@@ -103,7 +104,8 @@ msgstr "Cancel"
 msgid "Cancel reservation"
 msgstr "Cancel reservation"
 
-#: src/features/createEvent/components/CreateEventDialog.tsx:181
+#: src/features/createEvent/components/CreateEventDialog.tsx:184
+#: src/features/editEvent/components/EditEventDialog.tsx:216
 msgid "Capacity"
 msgstr "Capacity"
 
@@ -126,12 +128,12 @@ msgstr "Capacity must be a number."
 msgid "Confirm password"
 msgstr "Confirm password"
 
-#: src/features/createEvent/components/CreateEventDialog.tsx:123
+#: src/features/createEvent/components/CreateEventDialog.tsx:126
 msgid "Create a new event by filling in the event details below. Click Save when you're done."
 msgstr "Create a new event by filling in the event details below. Click Save when you're done."
 
-#: src/features/createEvent/components/CreateEventDialog.tsx:113
-#: src/features/createEvent/components/CreateEventDialog.tsx:120
+#: src/features/createEvent/components/CreateEventDialog.tsx:116
+#: src/features/createEvent/components/CreateEventDialog.tsx:123
 msgid "Create event"
 msgstr "Create event"
 
@@ -145,11 +147,12 @@ msgstr "Created"
 msgid "Dark"
 msgstr "Dark"
 
-#: src/features/viewEvent/components/Event/AdminSection.tsx:24
+#: src/features/viewEvent/components/Event/AdminSection.tsx:26
 msgid "Delete event"
 msgstr "Delete event"
 
-#: src/features/createEvent/components/CreateEventDialog.tsx:164
+#: src/features/createEvent/components/CreateEventDialog.tsx:167
+#: src/features/editEvent/components/EditEventDialog.tsx:199
 msgid "Description"
 msgstr "Description"
 
@@ -181,9 +184,18 @@ msgstr "Details"
 msgid "Don't have an account?"
 msgstr "Don't have an account?"
 
-#: src/features/viewEvent/components/Event/AdminSection.tsx:18
+#: src/features/editEvent/components/EditEventDialog.tsx:302
+msgid "Edit at least one field."
+msgstr "Edit at least one field."
+
+#: src/features/editEvent/components/EditEventDialog.tsx:148
+#: src/features/editEvent/components/EditEventDialog.tsx:156
 msgid "Edit event"
 msgstr "Edit event"
+
+#: src/features/editEvent/components/EditEventDialog.tsx:159
+msgid "Edit the event by filling in the event details below. Click Save when you're done."
+msgstr "Edit the event by filling in the event details below. Click Save when you're done."
 
 #: src/features/login/components/LoginForm.tsx:75
 #: src/features/profilePage/components/PersonalInformationCard.tsx:29
@@ -206,7 +218,8 @@ msgstr "Email is required."
 msgid "email_invalid"
 msgstr "Email must be a valid email address."
 
-#: src/features/createEvent/components/CreateEventDialog.tsx:230
+#: src/features/createEvent/components/CreateEventDialog.tsx:233
+#: src/features/editEvent/components/EditEventDialog.tsx:265
 #: src/features/viewEvent/components/Event/DateCards.tsx:28
 msgid "End"
 msgstr "End"
@@ -221,7 +234,8 @@ msgstr "End is required."
 msgid "end_date"
 msgstr "End must be a date."
 
-#: src/features/createEvent/components/CreateEventDialog.tsx:199
+#: src/features/createEvent/components/CreateEventDialog.tsx:202
+#: src/features/editEvent/components/EditEventDialog.tsx:234
 msgid "Enter 0 or leave it empty for unlimited spots."
 msgstr "Enter 0 or leave it empty for unlimited spots."
 
@@ -234,9 +248,14 @@ msgid "Enter your email and password below to login to your account"
 msgstr "Enter your email and password below to login to your account"
 
 #. placeholder {0}: event.title
-#: src/features/createEvent/components/CreateEventDialog.tsx:88
+#: src/features/createEvent/components/CreateEventDialog.tsx:89
 msgid "Event {0} created!"
 msgstr "Event {0} created!"
+
+#. placeholder {0}: updatedEvent.title
+#: src/features/editEvent/components/EditEventDialog.tsx:116
+msgid "Event {0} edited!"
+msgstr "Event {0} edited!"
 
 #. js-lingui-explicit-id
 #: src/i18n/messages.ts:48
@@ -247,7 +266,8 @@ msgstr "Event end date must be after the start date."
 msgid "Event full"
 msgstr "Event full"
 
-#: src/features/createEvent/components/CreateEventDialog.tsx:132
+#: src/features/createEvent/components/CreateEventDialog.tsx:135
+#: src/features/editEvent/components/EditEventDialog.tsx:167
 msgid "Event name"
 msgstr "Event name"
 
@@ -352,7 +372,8 @@ msgstr "Light"
 msgid "Loading the event"
 msgstr "Loading the event"
 
-#: src/features/createEvent/components/CreateEventDialog.tsx:148
+#: src/features/createEvent/components/CreateEventDialog.tsx:151
+#: src/features/editEvent/components/EditEventDialog.tsx:183
 msgid "Location"
 msgstr "Location"
 
@@ -492,7 +513,8 @@ msgstr "Retry"
 msgid "Role"
 msgstr "Role"
 
-#: src/features/createEvent/components/CreateEventDialog.tsx:257
+#: src/features/createEvent/components/CreateEventDialog.tsx:260
+#: src/features/editEvent/components/EditEventDialog.tsx:295
 msgid "Save"
 msgstr "Save"
 
@@ -532,7 +554,8 @@ msgstr "Something went wrong while loading the event."
 msgid "Something went wrong while loading this page. Please try again later or return to the homepage."
 msgstr "Something went wrong while loading this page. Please try again later or return to the homepage."
 
-#: src/features/createEvent/components/CreateEventDialog.tsx:212
+#: src/features/createEvent/components/CreateEventDialog.tsx:215
+#: src/features/editEvent/components/EditEventDialog.tsx:247
 #: src/features/queryEvents/components/SortSelect.tsx:28
 #: src/features/viewEvent/components/Event/DateCards.tsx:19
 msgid "Start"

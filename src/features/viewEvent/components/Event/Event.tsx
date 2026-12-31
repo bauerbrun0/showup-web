@@ -37,7 +37,7 @@ export function Event({ event }: { event: Event }) {
       {user?.isAdmin && (
         <>
           <Separator />
-          <AdminSection />
+          <AdminSection event={event} />
         </>
       )}
     </div>

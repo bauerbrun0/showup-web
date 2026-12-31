@@ -53,7 +53,7 @@ msgstr "Fiók információ"
 msgid "Admin"
 msgstr "Adminisztrátor"
 
-#: src/features/viewEvent/components/Event/AdminSection.tsx:12
+#: src/features/viewEvent/components/Event/AdminSection.tsx:19
 msgid "Administration"
 msgstr "Adminisztráció"
 
@@ -95,7 +95,8 @@ msgstr "Vissza a kezdőoldalra"
 msgid "Bookings"
 msgstr "Foglalások"
 
-#: src/features/createEvent/components/CreateEventDialog.tsx:252
+#: src/features/createEvent/components/CreateEventDialog.tsx:255
+#: src/features/editEvent/components/EditEventDialog.tsx:287
 msgid "Cancel"
 msgstr "Mégsem"
 
@@ -103,7 +104,8 @@ msgstr "Mégsem"
 msgid "Cancel reservation"
 msgstr "Lemondás"
 
-#: src/features/createEvent/components/CreateEventDialog.tsx:181
+#: src/features/createEvent/components/CreateEventDialog.tsx:184
+#: src/features/editEvent/components/EditEventDialog.tsx:216
 msgid "Capacity"
 msgstr "Férőhely"
 
@@ -126,12 +128,12 @@ msgstr "A férőhelynek számnak kell lennie."
 msgid "Confirm password"
 msgstr "Jelszó megerősítése"
 
-#: src/features/createEvent/components/CreateEventDialog.tsx:123
+#: src/features/createEvent/components/CreateEventDialog.tsx:126
 msgid "Create a new event by filling in the event details below. Click Save when you're done."
 msgstr "Hozz létre egy új eseményt az alábbi adatok kitöltésével. Ha elkészültél, kattints a Mentés gombra."
 
-#: src/features/createEvent/components/CreateEventDialog.tsx:113
-#: src/features/createEvent/components/CreateEventDialog.tsx:120
+#: src/features/createEvent/components/CreateEventDialog.tsx:116
+#: src/features/createEvent/components/CreateEventDialog.tsx:123
 msgid "Create event"
 msgstr "Esemény létrehozása"
 
@@ -145,11 +147,12 @@ msgstr "Létrehozva"
 msgid "Dark"
 msgstr "Sötét"
 
-#: src/features/viewEvent/components/Event/AdminSection.tsx:24
+#: src/features/viewEvent/components/Event/AdminSection.tsx:26
 msgid "Delete event"
 msgstr "Esemény törlése"
 
-#: src/features/createEvent/components/CreateEventDialog.tsx:164
+#: src/features/createEvent/components/CreateEventDialog.tsx:167
+#: src/features/editEvent/components/EditEventDialog.tsx:199
 msgid "Description"
 msgstr "Leírás"
 
@@ -181,9 +184,18 @@ msgstr "Részletek"
 msgid "Don't have an account?"
 msgstr "Nincs még fiókod?"
 
-#: src/features/viewEvent/components/Event/AdminSection.tsx:18
+#: src/features/editEvent/components/EditEventDialog.tsx:302
+msgid "Edit at least one field."
+msgstr "Módosíts legalább egy mezőt."
+
+#: src/features/editEvent/components/EditEventDialog.tsx:148
+#: src/features/editEvent/components/EditEventDialog.tsx:156
 msgid "Edit event"
 msgstr "Esemény szerkesztése"
+
+#: src/features/editEvent/components/EditEventDialog.tsx:159
+msgid "Edit the event by filling in the event details below. Click Save when you're done."
+msgstr "Módosítsd az eseményt az alábbi mezők kitöltésével. Ha végeztél, kattints a Mentés gombra."
 
 #: src/features/login/components/LoginForm.tsx:75
 #: src/features/profilePage/components/PersonalInformationCard.tsx:29
@@ -206,7 +218,8 @@ msgstr "E-mail megadása kötelező."
 msgid "email_invalid"
 msgstr "Hibás e-mail cím."
 
-#: src/features/createEvent/components/CreateEventDialog.tsx:230
+#: src/features/createEvent/components/CreateEventDialog.tsx:233
+#: src/features/editEvent/components/EditEventDialog.tsx:265
 #: src/features/viewEvent/components/Event/DateCards.tsx:28
 msgid "End"
 msgstr "Befejezés"
@@ -221,7 +234,8 @@ msgstr "A befejezés megadása kötelező"
 msgid "end_date"
 msgstr "A befejezésnek dátumnak kell lennie."
 
-#: src/features/createEvent/components/CreateEventDialog.tsx:199
+#: src/features/createEvent/components/CreateEventDialog.tsx:202
+#: src/features/editEvent/components/EditEventDialog.tsx:234
 msgid "Enter 0 or leave it empty for unlimited spots."
 msgstr "Korlátlan férőhely esetén adj meg 0-t, vagy hagyd üresen."
 
@@ -234,9 +248,14 @@ msgid "Enter your email and password below to login to your account"
 msgstr "Add meg az e-mail-címedet és a jelszavadat a bejelentkezéshez!"
 
 #. placeholder {0}: event.title
-#: src/features/createEvent/components/CreateEventDialog.tsx:88
+#: src/features/createEvent/components/CreateEventDialog.tsx:89
 msgid "Event {0} created!"
 msgstr "Esemény {0} létrehozva!"
+
+#. placeholder {0}: updatedEvent.title
+#: src/features/editEvent/components/EditEventDialog.tsx:116
+msgid "Event {0} edited!"
+msgstr "Esemény {0} szerkesztve!"
 
 #. js-lingui-explicit-id
 #: src/i18n/messages.ts:48
@@ -247,7 +266,8 @@ msgstr "Az esemény befejezési dátumának későbbinek kell lennie, mint a kez
 msgid "Event full"
 msgstr "Nincs szabad hely"
 
-#: src/features/createEvent/components/CreateEventDialog.tsx:132
+#: src/features/createEvent/components/CreateEventDialog.tsx:135
+#: src/features/editEvent/components/EditEventDialog.tsx:167
 msgid "Event name"
 msgstr "Eseménynév"
 
@@ -352,7 +372,8 @@ msgstr "Világos"
 msgid "Loading the event"
 msgstr "Esemény betöltése"
 
-#: src/features/createEvent/components/CreateEventDialog.tsx:148
+#: src/features/createEvent/components/CreateEventDialog.tsx:151
+#: src/features/editEvent/components/EditEventDialog.tsx:183
 msgid "Location"
 msgstr "Helyszín"
 
@@ -492,7 +513,8 @@ msgstr "Újra"
 msgid "Role"
 msgstr "Szerepkör"
 
-#: src/features/createEvent/components/CreateEventDialog.tsx:257
+#: src/features/createEvent/components/CreateEventDialog.tsx:260
+#: src/features/editEvent/components/EditEventDialog.tsx:295
 msgid "Save"
 msgstr "Mentés"
 
@@ -532,7 +554,8 @@ msgstr "Hiba történt az esemény betöltése közben."
 msgid "Something went wrong while loading this page. Please try again later or return to the homepage."
 msgstr "Hiba történt az oldal betöltése közben. Kérjük, próbáld meg később újra, vagy térj vissza a főoldalra."
 
-#: src/features/createEvent/components/CreateEventDialog.tsx:212
+#: src/features/createEvent/components/CreateEventDialog.tsx:215
+#: src/features/editEvent/components/EditEventDialog.tsx:247
 #: src/features/queryEvents/components/SortSelect.tsx:28
 #: src/features/viewEvent/components/Event/DateCards.tsx:19
 msgid "Start"

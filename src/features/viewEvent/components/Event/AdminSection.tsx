@@ -1,23 +1,25 @@
 import { Trans } from "@lingui/react/macro";
-import { EditIcon, TrashIcon } from "lucide-react";
+import { TrashIcon } from "lucide-react";
+
+import type { Event } from "@/api/schemas/event";
 
 import { Button } from "@/components/ui/button";
+import { EditEventDialog } from "@/features/editEvent/components/EditEventDialog";
 
 import { SectionHeading } from "./SectionHeading";
 
-export function AdminSection() {
+interface Props {
+  event: Event;
+}
+
+export function AdminSection({ event }: Props) {
   return (
     <div className="flex flex-col gap-4">
       <SectionHeading>
         <Trans>Administration</Trans>
       </SectionHeading>
       <div className="flex flex-col gap-3">
-        <Button variant="secondary" className="flex items-center gap-3 cursor-pointer">
-          <EditIcon />
-          <span>
-            <Trans>Edit event</Trans>
-          </span>
-        </Button>
+        <EditEventDialog event={event} />
         <Button variant="destructive" className="flex items-center gap-3 cursor-pointer">
           <TrashIcon />
           <span>
