@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
+import { useMutation } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { TrashIcon } from "lucide-react";
-import { useState } from "react";
 import { toast } from "sonner";
 
 import type { Event } from "@/api/schemas/event";
@@ -30,20 +30,18 @@ export function DeleteEventDialog({ event }: Props) {
   const { t } = useLingui();
   const navigate = useNavigate();
 
-  const [loading, setLoading] = useState(false);
-
-  async function onDelete() {
-    setLoading(true);
-    try {
+  const mutation = useMutation({
+    mutationFn: async () => {
       await deleteEvent(event.id);
+    },
+    onSuccess: () => {
       toast.success(t`Event deleted successfully.`);
       navigate({ to: "/" });
-    } catch (error: unknown) {
+    },
+    onError: (error: Error) => {
       showUnexpectedErrorToast(error);
-    } finally {
-      setLoading(false);
-    }
-  }
+    },
+  });
 
   return (
     <Dialog>
@@ -76,9 +74,13 @@ export function DeleteEventDialog({ event }: Props) {
               </Button>
             }
           />
-          <Button variant="destructive" onClick={onDelete} disabled={loading}>
+          <Button
+            variant="destructive"
+            onClick={() => mutation.mutate()}
+            disabled={mutation.isPending}
+          >
             <Trans>Delete event</Trans>
-            {loading && <Spinner />}
+            {mutation.isPending && <Spinner />}
           </Button>
         </DialogFooter>
       </DialogContent>
