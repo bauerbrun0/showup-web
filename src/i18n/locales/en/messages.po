@@ -53,7 +53,7 @@ msgstr "Account Information"
 msgid "Admin"
 msgstr "Admin"
 
-#: src/features/viewEvent/components/Event/AdminSection.tsx:19
+#: src/features/viewEvent/components/Event/AdminSection.tsx:18
 msgid "Administration"
 msgstr "Administration"
 
@@ -76,6 +76,11 @@ msgstr "An error occured"
 msgid "An unexpected error occured."
 msgstr "An unexpected error occured."
 
+#. placeholder {0}: event.title
+#: src/features/deleteEvent/components/DeleteEventDialog.tsx:66
+msgid "Are you sure you want to delete event {0}? This action cannot be undone."
+msgstr "Are you sure you want to delete event {0}? This action cannot be undone."
+
 #: src/features/viewEvent/components/Event/Attendance.tsx:35
 msgid "Attendance"
 msgstr "Attendance"
@@ -96,6 +101,7 @@ msgid "Bookings"
 msgstr "Bookings"
 
 #: src/features/createEvent/components/CreateEventDialog.tsx:255
+#: src/features/deleteEvent/components/DeleteEventDialog.tsx:75
 #: src/features/editEvent/components/EditEventDialog.tsx:287
 msgid "Cancel"
 msgstr "Cancel"
@@ -147,7 +153,9 @@ msgstr "Created"
 msgid "Dark"
 msgstr "Dark"
 
-#: src/features/viewEvent/components/Event/AdminSection.tsx:26
+#: src/features/deleteEvent/components/DeleteEventDialog.tsx:55
+#: src/features/deleteEvent/components/DeleteEventDialog.tsx:63
+#: src/features/deleteEvent/components/DeleteEventDialog.tsx:80
 msgid "Delete event"
 msgstr "Delete event"
 
@@ -256,6 +264,10 @@ msgstr "Event {0} created!"
 #: src/features/editEvent/components/EditEventDialog.tsx:116
 msgid "Event {0} edited!"
 msgstr "Event {0} edited!"
+
+#: src/features/deleteEvent/components/DeleteEventDialog.tsx:39
+msgid "Event deleted successfully."
+msgstr "Event deleted successfully."
 
 #. js-lingui-explicit-id
 #: src/i18n/messages.ts:48

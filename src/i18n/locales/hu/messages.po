@@ -53,7 +53,7 @@ msgstr "Fiók információ"
 msgid "Admin"
 msgstr "Adminisztrátor"
 
-#: src/features/viewEvent/components/Event/AdminSection.tsx:19
+#: src/features/viewEvent/components/Event/AdminSection.tsx:18
 msgid "Administration"
 msgstr "Adminisztráció"
 
@@ -76,6 +76,11 @@ msgstr "Hiba történt"
 msgid "An unexpected error occured."
 msgstr "Nem várt hiba történt."
 
+#. placeholder {0}: event.title
+#: src/features/deleteEvent/components/DeleteEventDialog.tsx:66
+msgid "Are you sure you want to delete event {0}? This action cannot be undone."
+msgstr "Biztosan törölni szeretnéd a(z) {0} eseményt? Ez a művelet nem vonható vissza."
+
 #: src/features/viewEvent/components/Event/Attendance.tsx:35
 msgid "Attendance"
 msgstr "Résztvevők"
@@ -96,6 +101,7 @@ msgid "Bookings"
 msgstr "Foglalások"
 
 #: src/features/createEvent/components/CreateEventDialog.tsx:255
+#: src/features/deleteEvent/components/DeleteEventDialog.tsx:75
 #: src/features/editEvent/components/EditEventDialog.tsx:287
 msgid "Cancel"
 msgstr "Mégsem"
@@ -147,7 +153,9 @@ msgstr "Létrehozva"
 msgid "Dark"
 msgstr "Sötét"
 
-#: src/features/viewEvent/components/Event/AdminSection.tsx:26
+#: src/features/deleteEvent/components/DeleteEventDialog.tsx:55
+#: src/features/deleteEvent/components/DeleteEventDialog.tsx:63
+#: src/features/deleteEvent/components/DeleteEventDialog.tsx:80
 msgid "Delete event"
 msgstr "Esemény törlése"
 
@@ -256,6 +264,10 @@ msgstr "Esemény {0} létrehozva!"
 #: src/features/editEvent/components/EditEventDialog.tsx:116
 msgid "Event {0} edited!"
 msgstr "Esemény {0} szerkesztve!"
+
+#: src/features/deleteEvent/components/DeleteEventDialog.tsx:39
+msgid "Event deleted successfully."
+msgstr "Esemény sikeresen törölve."
 
 #. js-lingui-explicit-id
 #: src/i18n/messages.ts:48
