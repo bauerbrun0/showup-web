@@ -1,9 +1,8 @@
 import { router } from "@/router";
+import { PROTECTED_ROUTES } from "@/router";
 import { appAtoms } from "@/stores/app";
 
 import { logout } from "./request";
-
-const PROTECTED_ROUTES = ["/profile", "/bookings"];
 
 export async function logoutUser() {
   await logout();

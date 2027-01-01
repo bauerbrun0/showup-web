@@ -1,5 +1,5 @@
-import { t } from "@lingui/core/macro";
-import { Trans } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
+import { useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useSelector } from "@tanstack/react-store";
 import { LogOutIcon, UserIcon } from "lucide-react";
@@ -21,11 +21,15 @@ import { showUnexpectedErrorToast } from "@/lib/toast";
 import { appAtoms } from "@/stores/app";
 
 export function UserDropdown() {
+  const { t } = useLingui();
   const user = useSelector(appAtoms.user);
+  const queryClient = useQueryClient();
 
   async function onLogout() {
     try {
       await logoutUser();
+      queryClient.invalidateQueries({ queryKey: ["events"] });
+      queryClient.invalidateQueries({ queryKey: ["event"] });
       toast.success(t`You've successfully logged out!`);
     } catch (error: unknown) {
       showUnexpectedErrorToast(error);

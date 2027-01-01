@@ -1,25 +1,20 @@
-import { t } from "@lingui/core/macro";
-import { useLingui } from "@lingui/react";
-import { Trans } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { CalendarIcon, MailIcon, type LucideIcon } from "lucide-react";
-import { useMemo } from "react";
 
 import type { User } from "@/api/schemas/user";
 
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { UserAvatar } from "@/components/UserAvatar";
+import { useDateFormatters } from "@/hooks/use-dateformatters";
 
 interface Props {
   user: User;
 }
 
 export function ProfileOverviewCard({ user }: Props) {
-  const { i18n } = useLingui();
-  const dateFormatter = useMemo(
-    () => new Intl.DateTimeFormat(i18n.locale, { dateStyle: "medium" }),
-    [i18n.locale],
-  );
+  const { t } = useLingui();
+  const { dateFormatter } = useDateFormatters();
 
   return (
     <Card>

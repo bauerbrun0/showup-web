@@ -2,9 +2,9 @@ import { isAxiosError } from "axios";
 
 import { api } from "@/api/client";
 
-import type { LoginValidationErrors } from "./loginValidationErrorSchema";
+import type { LoginValidationErrors } from "./schema";
 
-import { loginValidationErrorSchema } from "./loginValidationErrorSchema";
+import { loginValidationErrorSchema } from "./schema";
 
 export async function login(email: string, password: string) {
   await api.post("/login", { email, password });

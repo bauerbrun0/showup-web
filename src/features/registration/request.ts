@@ -4,13 +4,11 @@ import type { User } from "@/api/schemas/user";
 
 import { api } from "@/api/client";
 
-import {
-  registrationValidationErrorSchema,
-  type RegistrationValidationErrors,
-} from "./registrationValidationErrorSchema";
-import { registrationResponseSchema } from "./responseSchema";
+import type { RegistrationValidationErrors } from "./schemas";
 
-type RegisterParams = {
+import { registrationValidationErrorSchema, registrationResponseSchema } from "./schemas";
+
+export type RegisterParams = {
   email: string;
   firstName: string;
   lastName: string;

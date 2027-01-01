@@ -2,9 +2,10 @@ import { Trans } from "@lingui/react/macro";
 import { Link, useLocation } from "@tanstack/react-router";
 import { useSelector } from "@tanstack/react-store";
 import { PanelLeftIcon } from "lucide-react";
+import { useRef } from "react";
 
 import { Button } from "@/components/ui/button";
-import { CalendarCheckIcon } from "@/components/ui/calendar-check";
+import { CalendarCheckIcon, type CalendarCheckIconHandle } from "@/components/ui/calendar-check";
 import { ModeToggle } from "@/components/ui/mode-toggle";
 import { Separator } from "@/components/ui/separator";
 import { useSidebar } from "@/components/ui/sidebar";
@@ -17,6 +18,7 @@ import { UserDropdown } from "./UserDropdown";
 export function Header() {
   const user = useSelector(appAtoms.user);
   const location = useLocation();
+  const calendarRef = useRef<CalendarCheckIconHandle>(null);
 
   const { toggleSidebar } = useSidebar();
 
@@ -32,8 +34,15 @@ export function Header() {
           >
             <PanelLeftIcon />
           </Button>
-          <CalendarCheckIcon size={25} />
-          <span className="block text-sm font-semibold sm:block">ShowUp</span>
+          <Link
+            to="/"
+            className="flex items-center gap-2"
+            onMouseEnter={() => calendarRef.current?.startAnimation()}
+            onMouseLeave={() => calendarRef.current?.stopAnimation()}
+          >
+            <CalendarCheckIcon size={25} ref={calendarRef} />
+            <span className="block text-sm font-semibold sm:block">ShowUp</span>
+          </Link>
         </div>
         <div className="hidden w-full sm:block">
           <NavigationMenu />

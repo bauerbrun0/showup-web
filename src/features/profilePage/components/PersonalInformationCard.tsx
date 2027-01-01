@@ -1,5 +1,4 @@
-import { t } from "@lingui/core/macro";
-import { Trans } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 
 import type { User } from "@/api/schemas/user";
 
@@ -12,6 +11,8 @@ interface Props {
 }
 
 export function PersonalInformationCard({ user }: Props) {
+  const { t } = useLingui();
+
   return (
     <Card>
       <CardHeader>

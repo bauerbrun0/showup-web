@@ -13,7 +13,7 @@ export function AppLayout({ children }: Props) {
       <AppSidebar />
       <div className="w-full">
         <Header />
-        <main className="container mx-auto px-4 py-3">{children}</main>
+        <main className="container mx-auto px-4 pt-3 pb-6">{children}</main>
       </div>
     </SidebarProvider>
   );
