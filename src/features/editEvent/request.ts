@@ -9,14 +9,17 @@ import type { EditEventValidationErrors } from "./schemas";
 
 import { editEventResponseSchema, editEventValidationErrorSchema } from "./schemas";
 
-interface EditEventOptions {
-  id: number;
+export interface EditEventFields {
   title?: string;
   location?: string;
   description?: string;
   capacity?: number | null;
   start?: Date | null;
   end?: Date | null;
+}
+
+interface EditEventOptions extends EditEventFields {
+  id: number;
 }
 
 export async function editEvent({ id, ...fields }: EditEventOptions): Promise<Event> {

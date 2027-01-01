@@ -17,7 +17,7 @@ export function EventPage() {
     error,
     isPending,
   } = useQuery({
-    queryKey: ["event"],
+    queryKey: ["event", eventId],
     queryFn: () => getEvent(eventId),
   });
 

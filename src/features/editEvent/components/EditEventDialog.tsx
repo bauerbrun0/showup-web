@@ -1,12 +1,14 @@
 import { Trans, useLingui } from "@lingui/react/macro";
+import { useForm } from "@tanstack/react-form";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { EditIcon } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 
 import type { Event } from "@/api/schemas/event";
 
-import { combineDateAndTime, DateTimePicker } from "@/components/DateTimePicker";
+import { DateTimePicker2 } from "@/components/DateTimePicker2";
+import { FieldErrors } from "@/components/FieldErrors";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -18,81 +20,74 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { getUpdatedValue } from "@/lib/getUpdatedValue";
+import { setFormErrors } from "@/lib/form";
 import { showUnexpectedErrorToast } from "@/lib/toast";
 
-import type { EditEventValidationErrors } from "../schemas";
-
-import { editEvent, getEditEventValidationErrors } from "../request";
+import { editEvent, getEditEventValidationErrors, type EditEventFields } from "../request";
 
 interface Props {
   event: Event;
 }
 
 export function EditEventDialog({ event }: Props) {
-  const { i18n, t } = useLingui();
+  const { t } = useLingui();
   const queryClient = useQueryClient();
-
-  const shortTimeFormatter = new Intl.DateTimeFormat("en", {
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: false,
-  });
 
   const [open, setOpen] = useState(false);
 
-  const [title, setTitle] = useState(event.title);
-  const [location, setLocation] = useState(event.location);
-  const [description, setDescription] = useState(event.description);
-  const [capacity, setCapacity] = useState<number | undefined>(event.capacity ?? 0);
-  const [startDate, setStartDate] = useState<Date | undefined>(event.start);
-  const [startTime, setStartTime] = useState(shortTimeFormatter.format(event.start));
-  const [endDate, setEndDate] = useState<Date | undefined>(event.end);
-  const [endTime, setEndTime] = useState(shortTimeFormatter.format(event.end));
+  interface EditEventFormValues {
+    title: string;
+    location: string;
+    description: string;
+    capacity: number | undefined;
+    start: Date | undefined;
+    end: Date | undefined;
+  }
 
-  const [validationErrors, setValidationErrors] = useState<EditEventValidationErrors>({});
-  const [emptyBodyTooltipOpen, setEmptyBodyTooltipOpen] = useState(false);
-
-  useEffect(() => {
-    resetFields();
-    clearValidationErrors();
-  }, [event]);
-
-  const mutation = useMutation({
-    mutationFn: async () => {
-      clearValidationErrors();
-      const newStart = combineDateAndTime(startDate, startTime);
-      const newEnd = combineDateAndTime(endDate, endTime);
-
-      return await editEvent({
-        id: event.id,
-        title: getUpdatedValue(title, event.title),
-        location: getUpdatedValue(location, event.location),
-        description: getUpdatedValue(description, event.description),
-        capacity: getUpdatedValue(capacity || null, event.capacity),
-        start: getUpdatedValue(newStart, event.start),
-        end: getUpdatedValue(newEnd, event.end),
+  const form = useForm({
+    defaultValues: {
+      title: event.title,
+      location: event.location,
+      description: event.description,
+      capacity: event.capacity ?? 0,
+      start: event.start,
+      end: event.end,
+    } as EditEventFormValues,
+    onSubmit: async ({ value, formApi: { getFieldMeta, reset } }) => {
+      const updatedEvent = await mutation.mutateAsync({
+        title: getFieldMeta("title")?.isDirty ? value.title : undefined,
+        location: getFieldMeta("location")?.isDirty ? value.location : undefined,
+        description: getFieldMeta("description")?.isDirty ? value.description : undefined,
+        capacity: getFieldMeta("capacity")?.isDirty ? value.capacity || null : undefined,
+        start: getFieldMeta("start")?.isDirty ? value.start || null : undefined,
+        end: getFieldMeta("end")?.isDirty ? value.end || null : undefined,
+      });
+      reset({
+        ...updatedEvent,
+        capacity: updatedEvent.capacity ?? 0,
       });
     },
+  });
+
+  const mutation = useMutation({
+    mutationFn: async (editEventFields: EditEventFields) => {
+      return await editEvent({ id: event.id, ...editEventFields });
+    },
     onSuccess: (updatedEvent: Event) => {
-      queryClient.invalidateQueries({ queryKey: ["event"] });
+      queryClient.setQueryData(["event", event.id], updatedEvent);
       setOpen(false);
       toast.success(t`Event ${updatedEvent.title} edited!`);
     },
     onError: (error: Error) => {
       const validationErrors = getEditEventValidationErrors(error);
       if (validationErrors) {
-        setValidationErrors(validationErrors);
-        if (validationErrors.body) {
-          setEmptyBodyTooltipOpen(true);
-        }
+        setFormErrors(form, validationErrors);
         return;
       }
 
@@ -100,30 +95,14 @@ export function EditEventDialog({ event }: Props) {
     },
   });
 
-  function resetFields() {
-    setTitle(event.title);
-    setLocation(event.location);
-    setDescription(event.description);
-    setCapacity(event.capacity ?? 0);
-    setStartDate(event.start);
-    setStartTime(shortTimeFormatter.format(event.start));
-    setEndDate(event.end);
-    setEndTime(shortTimeFormatter.format(event.end));
-  }
-
-  function clearValidationErrors() {
-    setValidationErrors({});
-    setEmptyBodyTooltipOpen(false);
-  }
-
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <form
         id="edit-event"
-        noValidate
         onSubmit={(e) => {
           e.preventDefault();
-          mutation.mutate();
+          e.stopPropagation();
+          form.handleSubmit();
         }}
       >
         <DialogTrigger
@@ -148,122 +127,124 @@ export function EditEventDialog({ event }: Props) {
             </DialogDescription>
           </DialogHeader>
           <FieldGroup className="overflow-y-auto px-2">
-            <Field data-invalid={!!validationErrors.title}>
-              <Label htmlFor="title">
-                <Trans>Event name</Trans>
-              </Label>
-              <Input
-                id="title"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                aria-invalid={!!validationErrors.title}
-              />
-              {validationErrors.title && (
-                <FieldDescription>
-                  {validationErrors.title.map((error) => i18n.t(error)).join(" ")}
-                </FieldDescription>
+            <form.Field
+              name="title"
+              children={(field) => (
+                <Field data-invalid={!field.state.meta.isValid}>
+                  <Label htmlFor={field.name}>
+                    <Trans>Event name</Trans>
+                  </Label>
+                  <Input
+                    id={field.name}
+                    value={field.state.value}
+                    onChange={(e) => field.handleChange(e.target.value)}
+                    aria-invalid={!field.state.meta.isValid}
+                  />
+                  <FieldErrors field={field} />
+                </Field>
               )}
-            </Field>
-            <Field data-invalid={!!validationErrors.location}>
-              <Label htmlFor="location">
-                <Trans>Location</Trans>
-              </Label>
-              <Input
-                id="location"
-                value={location}
-                onChange={(e) => setLocation(e.target.value)}
-                aria-invalid={!!validationErrors.location}
-              />
-              {validationErrors.location && (
-                <FieldDescription>
-                  {validationErrors.location.map((error) => i18n.t(error)).join(" ")}
-                </FieldDescription>
+            />
+            <form.Field
+              name="location"
+              children={(field) => (
+                <Field data-invalid={!field.state.meta.isValid}>
+                  <Label htmlFor={field.name}>
+                    <Trans>Location</Trans>
+                  </Label>
+                  <Input
+                    id={field.name}
+                    value={field.state.value}
+                    onChange={(e) => field.handleChange(e.target.value)}
+                    aria-invalid={!field.state.meta.isValid}
+                  />
+                  <FieldErrors field={field} />
+                </Field>
               )}
-            </Field>
-            <Field data-invalid={!!validationErrors.description}>
-              <FieldLabel htmlFor="description">
-                <Trans>Description</Trans>
-              </FieldLabel>
-              <Textarea
-                id="description"
-                className="max-h-50 min-h-30"
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                aria-invalid={!!validationErrors.description}
-              />
-              {validationErrors.description && (
-                <FieldDescription>
-                  {validationErrors.description.map((error) => i18n.t(error)).join(" ")}
-                </FieldDescription>
+            />
+            <form.Field
+              name="description"
+              children={(field) => (
+                <Field data-invalid={!field.state.meta.isValid}>
+                  <FieldLabel htmlFor={field.name}>
+                    <Trans>Description</Trans>
+                  </FieldLabel>
+                  <Textarea
+                    id={field.name}
+                    className="max-h-50 min-h-30"
+                    value={field.state.value}
+                    onChange={(e) => field.handleChange(e.target.value)}
+                    aria-invalid={!field.state.meta.isValid}
+                  />
+                  <FieldErrors field={field} />
+                </Field>
               )}
-            </Field>
-            <Field data-invalid={!!validationErrors.capacity}>
-              <FieldLabel htmlFor="capacity">
-                <Trans>Capacity</Trans>
-              </FieldLabel>
-              <Tooltip>
-                <TooltipTrigger
-                  render={
-                    <Input
-                      type="number"
-                      id="capacity"
-                      min={0}
-                      step={1}
-                      value={capacity}
-                      onChange={(e) => setCapacity(Number(e.target.value))}
-                      aria-invalid={!!validationErrors.capacity}
+            />
+            <form.Field
+              name="capacity"
+              children={(field) => (
+                <Field data-invalid={!field.state.meta.isValid}>
+                  <FieldLabel htmlFor={field.name}>
+                    <Trans>Capacity</Trans>
+                  </FieldLabel>
+                  <Tooltip>
+                    <TooltipTrigger
+                      render={
+                        <Input
+                          type="number"
+                          id={field.name}
+                          min={0}
+                          step={1}
+                          value={field.state.value}
+                          onChange={(e) => field.handleChange(Number(e.target.value))}
+                          aria-invalid={!field.state.meta.isValid}
+                        />
+                      }
                     />
-                  }
-                />
-                <TooltipContent>
-                  <p>
-                    <Trans>Enter 0 or leave it empty for unlimited spots.</Trans>
-                  </p>
-                </TooltipContent>
-              </Tooltip>
-              {validationErrors.capacity && (
-                <FieldDescription>
-                  {validationErrors.capacity.map((error) => i18n.t(error)).join(" ")}
-                </FieldDescription>
+                    <TooltipContent>
+                      <p>
+                        <Trans>Enter 0 or leave it empty for unlimited spots.</Trans>
+                      </p>
+                    </TooltipContent>
+                  </Tooltip>
+                  <FieldErrors field={field} />
+                </Field>
               )}
-            </Field>
+            />
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <Field data-invalid={!!validationErrors.start}>
-                <FieldLabel htmlFor="start">
-                  <Trans>Start</Trans>
-                </FieldLabel>
-                <DateTimePicker
-                  id="start"
-                  date={startDate}
-                  setDate={setStartDate}
-                  time={startTime}
-                  setTime={setStartTime}
-                  invalid={!!validationErrors.start}
-                />
-                {validationErrors.start && (
-                  <FieldDescription>
-                    {validationErrors.start.map((error) => i18n.t(error)).join(" ")}
-                  </FieldDescription>
+              <form.Field
+                name="start"
+                children={(field) => (
+                  <Field data-invalid={!field.state.meta.isValid}>
+                    <FieldLabel htmlFor={field.name}>
+                      <Trans>Start</Trans>
+                    </FieldLabel>
+                    <DateTimePicker2
+                      id={field.name}
+                      value={field.state.value}
+                      onChange={field.handleChange}
+                      invalid={!field.state.meta.isValid}
+                    />
+                    <FieldErrors field={field} />
+                  </Field>
                 )}
-              </Field>
-              <Field data-invalid={!!validationErrors.end}>
-                <FieldLabel htmlFor="end">
-                  <Trans>End</Trans>
-                </FieldLabel>
-                <DateTimePicker
-                  id="end"
-                  date={endDate}
-                  setDate={setEndDate}
-                  time={endTime}
-                  setTime={setEndTime}
-                  invalid={!!validationErrors.end}
-                />
-                {validationErrors.end && (
-                  <FieldDescription>
-                    {validationErrors.end.map((error) => i18n.t(error)).join(" ")}
-                  </FieldDescription>
+              />
+              <form.Field
+                name="end"
+                children={(field) => (
+                  <Field data-invalid={!field.state.meta.isValid}>
+                    <FieldLabel htmlFor={field.name}>
+                      <Trans>End</Trans>
+                    </FieldLabel>
+                    <DateTimePicker2
+                      id={field.name}
+                      value={field.state.value}
+                      onChange={field.handleChange}
+                      invalid={!field.state.meta.isValid}
+                    />
+                    <FieldErrors field={field} />
+                  </Field>
                 )}
-              </Field>
+              />
             </div>
           </FieldGroup>
           <DialogFooter>
@@ -274,21 +255,30 @@ export function EditEventDialog({ event }: Props) {
                 </Button>
               }
             />
-            <Tooltip open={emptyBodyTooltipOpen}>
-              <TooltipTrigger
-                render={
-                  <Button type="submit" form="edit-event" disabled={mutation.isPending}>
-                    <Trans>Save</Trans>
-                    {mutation.isPending && <Spinner />}
-                  </Button>
-                }
-              />
-              <TooltipContent>
-                <p>
-                  <Trans>Edit at least one field.</Trans>
-                </p>
-              </TooltipContent>
-            </Tooltip>
+            <form.Subscribe
+              selector={(state) => state.errorMap.onSubmit}
+              children={(errors) => (
+                <Tooltip
+                  open={
+                    (errors as string[] | undefined)?.includes("body_at_least_one_field") ?? false
+                  }
+                >
+                  <TooltipTrigger
+                    render={
+                      <Button type="submit" form="edit-event" disabled={mutation.isPending}>
+                        <Trans>Save</Trans>
+                        {mutation.isPending && <Spinner />}
+                      </Button>
+                    }
+                  />
+                  <TooltipContent>
+                    <p>
+                      <Trans>Edit at least one field.</Trans>
+                    </p>
+                  </TooltipContent>
+                </Tooltip>
+              )}
+            />
           </DialogFooter>
         </DialogContent>
       </form>
