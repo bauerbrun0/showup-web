@@ -7,7 +7,7 @@ import { toast } from "sonner";
 
 import type { Event } from "@/api/schemas/event";
 
-import { DateTimePicker2 } from "@/components/DateTimePicker2";
+import { DateTimePicker } from "@/components/DateTimePicker";
 import { FieldErrors } from "@/components/FieldErrors";
 import { Button } from "@/components/ui/button";
 import {
@@ -190,8 +190,8 @@ export function EditEventDialog({ event }: Props) {
                     <TooltipTrigger
                       render={
                         <Input
-                          type="number"
                           id={field.name}
+                          type="number"
                           min={0}
                           step={1}
                           value={field.state.value}
@@ -218,7 +218,7 @@ export function EditEventDialog({ event }: Props) {
                     <FieldLabel htmlFor={field.name}>
                       <Trans>Start</Trans>
                     </FieldLabel>
-                    <DateTimePicker2
+                    <DateTimePicker
                       id={field.name}
                       value={field.state.value}
                       onChange={field.handleChange}
@@ -235,7 +235,7 @@ export function EditEventDialog({ event }: Props) {
                     <FieldLabel htmlFor={field.name}>
                       <Trans>End</Trans>
                     </FieldLabel>
-                    <DateTimePicker2
+                    <DateTimePicker
                       id={field.name}
                       value={field.state.value}
                       onChange={field.handleChange}

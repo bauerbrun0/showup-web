@@ -1,4 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
+import { useForm } from "@tanstack/react-form";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAtom } from "@tanstack/react-store";
 import { useState } from "react";
@@ -6,7 +7,8 @@ import { toast } from "sonner";
 
 import type { Event } from "@/api/schemas/event";
 
-import { combineDateAndTime, DateTimePicker } from "@/components/DateTimePicker";
+import { DateTimePicker } from "@/components/DateTimePicker";
+import { FieldErrors } from "@/components/FieldErrors";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -18,50 +20,60 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { pageAtom } from "@/features/queryEvents/store";
+import { setFormErrors } from "@/lib/form";
 import { showUnexpectedErrorToast } from "@/lib/toast";
 
-import type { CreateEventValidationErrors } from "../schemas";
+import type { CreateEventOptions } from "../request";
 
 import { createEvent, getCreateEventValidationErrors } from "../request";
 
 export function CreateEventDialog() {
-  const { i18n, t } = useLingui();
+  const { t } = useLingui();
   const queryClient = useQueryClient();
 
   const [page, setPage] = useAtom(pageAtom);
 
   const [open, setOpen] = useState(false);
 
-  const [title, setTitle] = useState("");
-  const [location, setLocation] = useState("");
-  const [description, setDescription] = useState("");
-  const [capacity, setCapacity] = useState<number | undefined>(0);
-  const [startDate, setStartDate] = useState<Date | undefined>(undefined);
-  const [startTime, setStartTime] = useState("");
-  const [endDate, setEndDate] = useState<Date | undefined>(undefined);
-  const [endTime, setEndTime] = useState("");
+  interface CreateEventFormValues {
+    title: string;
+    location: string;
+    description: string;
+    capacity: number | undefined;
+    start: Date | undefined;
+    end: Date | undefined;
+  }
 
-  const [validationErrors, setValidationErrors] = useState<CreateEventValidationErrors>({});
+  const form = useForm({
+    defaultValues: {
+      title: "",
+      location: "",
+      description: "",
+      capacity: 0,
+      start: undefined,
+      end: undefined,
+    } as CreateEventFormValues,
+    onSubmit: async ({ value, formApi: { reset } }) => {
+      await mutation.mutateAsync({
+        ...value,
+        capacity: value.capacity || null,
+        start: value.start || null,
+        end: value.end || null,
+      });
+      reset();
+    },
+  });
 
   const mutation = useMutation({
-    mutationFn: async () => {
-      clearValidationErrors();
-
-      return await createEvent({
-        title,
-        location,
-        description,
-        capacity: capacity || null,
-        start: combineDateAndTime(startDate, startTime),
-        end: combineDateAndTime(endDate, endTime),
-      });
+    mutationFn: async (opts: CreateEventOptions) => {
+      return await createEvent(opts);
     },
     onSuccess: (newEvent: Event) => {
       if (page !== 1) {
@@ -71,34 +83,18 @@ export function CreateEventDialog() {
       }
 
       setOpen(false);
-      clearFields();
       toast.success(t`Event ${newEvent.title} created!`);
     },
     onError: (error: Error) => {
       const validationErrors = getCreateEventValidationErrors(error);
       if (validationErrors) {
-        setValidationErrors(validationErrors);
+        setFormErrors(form, validationErrors);
         return;
       }
 
       showUnexpectedErrorToast(error);
     },
   });
-
-  function clearFields() {
-    setTitle("");
-    setLocation("");
-    setDescription("");
-    setCapacity(undefined);
-    setStartDate(undefined);
-    setStartTime("");
-    setEndDate(undefined);
-    setEndTime("");
-  }
-
-  function clearValidationErrors() {
-    setValidationErrors({});
-  }
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -107,7 +103,8 @@ export function CreateEventDialog() {
         noValidate
         onSubmit={(e) => {
           e.preventDefault();
-          mutation.mutate();
+          e.stopPropagation();
+          form.handleSubmit();
         }}
       >
         <DialogTrigger
@@ -130,122 +127,125 @@ export function CreateEventDialog() {
             </DialogDescription>
           </DialogHeader>
           <FieldGroup className="overflow-y-auto px-2">
-            <Field data-invalid={!!validationErrors.title}>
-              <Label htmlFor="title">
-                <Trans>Event name</Trans>
-              </Label>
-              <Input
-                id="title"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                aria-invalid={!!validationErrors.title}
-              />
-              {validationErrors.title && (
-                <FieldDescription>
-                  {validationErrors.title.map((error) => i18n.t(error)).join(" ")}
-                </FieldDescription>
+            <form.Field
+              name="title"
+              children={(field) => (
+                <Field data-invalid={!field.state.meta.isValid}>
+                  <Label htmlFor={field.name}>
+                    <Trans>Event name</Trans>
+                  </Label>
+                  <Input
+                    id={field.name}
+                    value={field.state.value}
+                    onChange={(e) => field.handleChange(e.target.value)}
+                    aria-invalid={!field.state.meta.isValid}
+                  />
+                  <FieldErrors field={field} />
+                </Field>
               )}
-            </Field>
-            <Field data-invalid={!!validationErrors.location}>
-              <Label htmlFor="location">
-                <Trans>Location</Trans>
-              </Label>
-              <Input
-                id="location"
-                value={location}
-                onChange={(e) => setLocation(e.target.value)}
-                aria-invalid={!!validationErrors.location}
-              />
-              {validationErrors.location && (
-                <FieldDescription>
-                  {validationErrors.location.map((error) => i18n.t(error)).join(" ")}
-                </FieldDescription>
+            />
+            <form.Field
+              name="location"
+              children={(field) => (
+                <Field data-invalid={!field.state.meta.isValid}>
+                  <Label htmlFor={field.name}>
+                    <Trans>Location</Trans>
+                  </Label>
+                  <Input
+                    id={field.name}
+                    value={field.state.value}
+                    onChange={(e) => field.handleChange(e.target.value)}
+                    aria-invalid={!field.state.meta.isValid}
+                  />
+                  <FieldErrors field={field} />
+                </Field>
               )}
-            </Field>
-            <Field data-invalid={!!validationErrors.description}>
-              <FieldLabel htmlFor="description">
-                <Trans>Description</Trans>
-              </FieldLabel>
-              <Textarea
-                id="description"
-                className="max-h-50 min-h-30"
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                aria-invalid={!!validationErrors.description}
-              />
-              {validationErrors.description && (
-                <FieldDescription>
-                  {validationErrors.description.map((error) => i18n.t(error)).join(" ")}
-                </FieldDescription>
+            />
+            <form.Field
+              name="description"
+              children={(field) => (
+                <Field data-invalid={!field.state.meta.isValid}>
+                  <FieldLabel htmlFor={field.name}>
+                    <Trans>Description</Trans>
+                  </FieldLabel>
+                  <Textarea
+                    id={field.name}
+                    className="max-h-50 min-h-30"
+                    value={field.state.value}
+                    onChange={(e) => field.handleChange(e.target.value)}
+                    aria-invalid={!field.state.meta.isValid}
+                  />
+                  <FieldErrors field={field} />
+                </Field>
               )}
-            </Field>
-            <Field data-invalid={!!validationErrors.capacity}>
-              <FieldLabel htmlFor="capacity">
-                <Trans>Capacity</Trans>
-              </FieldLabel>
-              <Tooltip>
-                <TooltipTrigger
-                  render={
-                    <Input
-                      type="number"
-                      id="capacity"
-                      min={0}
-                      step={1}
-                      value={capacity}
-                      onChange={(e) => setCapacity(Number(e.target.value))}
-                      aria-invalid={!!validationErrors.capacity}
+            />
+            <form.Field
+              name="capacity"
+              children={(field) => (
+                <Field data-invalid={!field.state.meta.isValid}>
+                  <FieldLabel htmlFor={field.name}>
+                    <Trans>Capacity</Trans>
+                  </FieldLabel>
+                  <Tooltip>
+                    <TooltipTrigger
+                      render={
+                        <Input
+                          id={field.name}
+                          type="number"
+                          min={0}
+                          step={1}
+                          value={field.state.value}
+                          onChange={(e) => field.handleChange(Number(e.target.value))}
+                          aria-invalid={!field.state.meta.isValid}
+                        />
+                      }
                     />
-                  }
-                />
-                <TooltipContent>
-                  <p>
-                    <Trans>Enter 0 or leave it empty for unlimited spots.</Trans>
-                  </p>
-                </TooltipContent>
-              </Tooltip>
-              {validationErrors.capacity && (
-                <FieldDescription>
-                  {validationErrors.capacity.map((error) => i18n.t(error)).join(" ")}
-                </FieldDescription>
+                    <TooltipContent>
+                      <p>
+                        <Trans>Enter 0 or leave it empty for unlimited spots.</Trans>
+                      </p>
+                    </TooltipContent>
+                  </Tooltip>
+                  <FieldErrors field={field} />
+                </Field>
               )}
-            </Field>
+            />
+
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <Field data-invalid={!!validationErrors.start}>
-                <FieldLabel htmlFor="start">
-                  <Trans>Start</Trans>
-                </FieldLabel>
-                <DateTimePicker
-                  id="start"
-                  date={startDate}
-                  setDate={setStartDate}
-                  time={startTime}
-                  setTime={setStartTime}
-                  invalid={!!validationErrors.start}
-                />
-                {validationErrors.start && (
-                  <FieldDescription>
-                    {validationErrors.start.map((error) => i18n.t(error)).join(" ")}
-                  </FieldDescription>
+              <form.Field
+                name="start"
+                children={(field) => (
+                  <Field data-invalid={!field.state.meta.isValid}>
+                    <FieldLabel htmlFor={field.name}>
+                      <Trans>Start</Trans>
+                    </FieldLabel>
+                    <DateTimePicker
+                      id={field.name}
+                      value={field.state.value}
+                      onChange={field.handleChange}
+                      invalid={!field.state.meta.isValid}
+                    />
+                    <FieldErrors field={field} />
+                  </Field>
                 )}
-              </Field>
-              <Field data-invalid={!!validationErrors.end}>
-                <FieldLabel htmlFor="end">
-                  <Trans>End</Trans>
-                </FieldLabel>
-                <DateTimePicker
-                  id="end"
-                  date={endDate}
-                  setDate={setEndDate}
-                  time={endTime}
-                  setTime={setEndTime}
-                  invalid={!!validationErrors.end}
-                />
-                {validationErrors.end && (
-                  <FieldDescription>
-                    {validationErrors.end.map((error) => i18n.t(error)).join(" ")}
-                  </FieldDescription>
+              />
+              <form.Field
+                name="end"
+                children={(field) => (
+                  <Field data-invalid={!field.state.meta.isValid}>
+                    <FieldLabel htmlFor={field.name}>
+                      <Trans>End</Trans>
+                    </FieldLabel>
+                    <DateTimePicker
+                      id={field.name}
+                      value={field.state.value}
+                      onChange={field.handleChange}
+                      invalid={!field.state.meta.isValid}
+                    />
+                    <FieldErrors field={field} />
+                  </Field>
                 )}
-              </Field>
+              />
             </div>
           </FieldGroup>
           <DialogFooter>

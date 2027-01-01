@@ -8,7 +8,7 @@ import type { CreateEventValidationErrors } from "./schemas";
 
 import { createEventResponseSchema, createEventValidationErrorSchema } from "./schemas";
 
-interface CreateEventOptions {
+export interface CreateEventOptions {
   title: string;
   location: string;
   description: string;
