@@ -24,7 +24,7 @@ export function Navigation({ upcomingEvent }: Props) {
         </Badge>
       ) : (
         <Badge variant="destructive">
-          <Trans>Past Event</Trans>
+          <Trans>Past event</Trans>
         </Badge>
       )}
     </div>

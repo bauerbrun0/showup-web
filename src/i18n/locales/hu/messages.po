@@ -8,7 +8,7 @@ msgstr ""
 "Language: hu\n"
 
 #. placeholder {0}: event.capacity
-#: src/features/queryEvents/components/EventCard.tsx:71
+#: src/features/queryEvents/components/EventCard.tsx:86
 msgid "{0} spots available"
 msgstr "{0} szabad hely"
 
@@ -17,13 +17,13 @@ msgstr "{0} szabad hely"
 msgid "{0} spots remaining"
 msgstr "{0} szabad hely"
 
-#: src/features/queryEvents/components/EventCard.tsx:74
+#: src/features/queryEvents/components/EventCard.tsx:89
 #: src/features/viewEvent/components/Event/Attendance.tsx:43
 msgid "{attending} attending"
 msgstr "{attending} résztvevő"
 
 #. placeholder {0}: event.capacity
-#: src/features/queryEvents/components/EventCard.tsx:66
+#: src/features/queryEvents/components/EventCard.tsx:81
 msgid "{attending} of {0} spots taken"
 msgstr "{attending} / {0} hely foglalt"
 
@@ -31,6 +31,10 @@ msgstr "{attending} / {0} hely foglalt"
 #: src/features/viewEvent/components/Event/Attendance.tsx:39
 msgid "{attending} out of {0} spots taken"
 msgstr "{attending} / {0} hely foglalt"
+
+#: src/features/queryEvents/components/EventCard.tsx:94
+msgid "{userReservation} reserved"
+msgstr "{userReservation} helyet foglaltál"
 
 #: src/features/viewEvent/components/EventNotFound.tsx:18
 msgid "404 - Event Not Found"
@@ -469,8 +473,10 @@ msgstr "A jelszó maximum 128 karakter hosszú lehet."
 msgid "Passwords do not match."
 msgstr "A két jelszó nem egyezik."
 
+#: src/features/queryEvents/components/EventCard.tsx:49
+#: src/features/queryEvents/components/EventCard.tsx:60
 #: src/features/viewEvent/components/Event/Navigation.tsx:27
-msgid "Past Event"
+msgid "Past event"
 msgstr "Múlt esemény"
 
 #: src/features/profilePage/components/PersonalInformationCard.tsx:20
@@ -553,6 +559,10 @@ msgstr "Dátum megadása"
 #: src/components/layouts/header/LanguageSelect.tsx:42
 msgid "Select Language"
 msgstr "Válassz nyelvet"
+
+#: src/features/queryEvents/components/PastEventsCheckbox.tsx:21
+msgid "Show past events"
+msgstr "Múlt események mutatása"
 
 #: src/features/queryEvents/components/Error.tsx:28
 msgid "Something went wrong while loading events."

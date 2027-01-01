@@ -8,6 +8,7 @@ import {
   pageAtom,
   pageSizeAtom,
   searchValueAtom,
+  showPastEventsAtom,
   sortByAtom,
   sortDirectionAtom,
 } from "../store";
@@ -17,6 +18,7 @@ import { Loader } from "./Loader";
 import { NoEventFound } from "./NoEventFound";
 import { PageSizeSelect } from "./PageSizeSelect";
 import { Pagination } from "./Pagination";
+import { PastEventsCheckbox } from "./PastEventsCheckbox";
 import { SearchField } from "./SearchField";
 import { SortSelect } from "./SortSelect";
 
@@ -26,6 +28,7 @@ export function EventList() {
   const sortDirection = useSelector(sortDirectionAtom);
   const searchValue = useSelector(searchValueAtom);
   const page = useSelector(pageAtom);
+  const showPastEvents = useSelector(showPastEventsAtom);
   const [_, setLastPage] = useAtom(lastPageAtom);
 
   const {
@@ -33,8 +36,9 @@ export function EventList() {
     error,
     isPending,
   } = useQuery({
-    queryKey: ["events", pageSize, sortBy, sortDirection, searchValue, page],
-    queryFn: () => queryEvents({ perPage: pageSize, sortBy, sortDirection, searchValue, page }),
+    queryKey: ["events", pageSize, sortBy, sortDirection, searchValue, page, showPastEvents],
+    queryFn: () =>
+      queryEvents({ perPage: pageSize, sortBy, sortDirection, searchValue, page, showPastEvents }),
   });
 
   const { data: events, meta: pagination } = response ?? {};
@@ -60,6 +64,7 @@ export function EventList() {
               <EventCard key={event.id} event={event} />
             ))}
           </div>
+          <PastEventsCheckbox />
           <Pagination />
         </div>
       )}

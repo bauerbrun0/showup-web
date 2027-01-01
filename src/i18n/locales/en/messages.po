@@ -8,7 +8,7 @@ msgstr ""
 "Language: en\n"
 
 #. placeholder {0}: event.capacity
-#: src/features/queryEvents/components/EventCard.tsx:71
+#: src/features/queryEvents/components/EventCard.tsx:86
 msgid "{0} spots available"
 msgstr "{0} spots available"
 
@@ -17,13 +17,13 @@ msgstr "{0} spots available"
 msgid "{0} spots remaining"
 msgstr "{0} spots remaining"
 
-#: src/features/queryEvents/components/EventCard.tsx:74
+#: src/features/queryEvents/components/EventCard.tsx:89
 #: src/features/viewEvent/components/Event/Attendance.tsx:43
 msgid "{attending} attending"
 msgstr "{attending} attending"
 
 #. placeholder {0}: event.capacity
-#: src/features/queryEvents/components/EventCard.tsx:66
+#: src/features/queryEvents/components/EventCard.tsx:81
 msgid "{attending} of {0} spots taken"
 msgstr "{attending} of {0} spots taken"
 
@@ -31,6 +31,10 @@ msgstr "{attending} of {0} spots taken"
 #: src/features/viewEvent/components/Event/Attendance.tsx:39
 msgid "{attending} out of {0} spots taken"
 msgstr "{attending} out of {0} spots taken"
+
+#: src/features/queryEvents/components/EventCard.tsx:94
+msgid "{userReservation} reserved"
+msgstr "{userReservation} reserved"
 
 #: src/features/viewEvent/components/EventNotFound.tsx:18
 msgid "404 - Event Not Found"
@@ -469,9 +473,11 @@ msgstr "Password must not exceed 128 characters."
 msgid "Passwords do not match."
 msgstr "Passwords do not match."
 
+#: src/features/queryEvents/components/EventCard.tsx:49
+#: src/features/queryEvents/components/EventCard.tsx:60
 #: src/features/viewEvent/components/Event/Navigation.tsx:27
-msgid "Past Event"
-msgstr "Past Event"
+msgid "Past event"
+msgstr "Past event"
 
 #: src/features/profilePage/components/PersonalInformationCard.tsx:20
 msgid "Personal Information"
@@ -553,6 +559,10 @@ msgstr "Select date"
 #: src/components/layouts/header/LanguageSelect.tsx:42
 msgid "Select Language"
 msgstr "Select Language"
+
+#: src/features/queryEvents/components/PastEventsCheckbox.tsx:21
+msgid "Show past events"
+msgstr "Show past events"
 
 #: src/features/queryEvents/components/Error.tsx:28
 msgid "Something went wrong while loading events."
