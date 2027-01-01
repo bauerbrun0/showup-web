@@ -4,6 +4,14 @@ export function isUnauthorizedError(error: unknown): boolean {
   return isAxiosError(error) && error.response?.status === 401;
 }
 
+export function isUnauthenticatedError(error: unknown): boolean {
+  return (
+    isAxiosError(error) &&
+    error.response?.status === 401 &&
+    error.response.data.message === "Unauthenticated."
+  );
+}
+
 export function isNotFoundError(error: unknown): boolean {
   return isAxiosError(error) && error.response?.status === 404;
 }

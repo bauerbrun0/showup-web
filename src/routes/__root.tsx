@@ -48,7 +48,7 @@ function RootComponent() {
             },
           ]}
         />
-        <Toaster />
+        <Toaster visibleToasts={5} expand={true} />
       </AppProviders>
     </>
   );

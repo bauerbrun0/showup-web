@@ -9,7 +9,7 @@ import { messages as enMessages } from "@/i18n/locales/en/messages";
 import { messages as huMessages } from "@/i18n/locales/hu/messages";
 import { appAtoms } from "@/stores/app";
 
-const queryClient = new QueryClient({
+export const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       retry: (failureCount, error) => {

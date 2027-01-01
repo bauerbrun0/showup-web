@@ -4,6 +4,8 @@ import { ErrorPage } from "./components/errors/ErrorPage";
 import { NotFoundPage } from "./components/errors/NotFoundPage";
 import { routeTree } from "./routeTree.gen";
 
+export const PROTECTED_ROUTES = ["/profile", "/bookings"];
+
 export const router = createTanStackRouter({
   routeTree,
   scrollRestoration: true,

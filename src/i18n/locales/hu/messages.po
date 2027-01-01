@@ -420,7 +420,7 @@ msgstr "Bejelentkezés"
 msgid "Log in to reserve"
 msgstr "Jelentkezz be a foglaláshoz"
 
-#: src/components/layouts/header/UserDropdown.tsx:61
+#: src/components/layouts/header/UserDropdown.tsx:62
 msgid "Log out"
 msgstr "Kijelentkezés"
 
@@ -485,7 +485,7 @@ msgstr "Kérjük, várjon, amíg feldolgozzuk a kérését. Ne frissítse az old
 msgid "Previous"
 msgstr "Előző"
 
-#: src/components/layouts/header/UserDropdown.tsx:56
+#: src/components/layouts/header/UserDropdown.tsx:57
 #: src/features/profilePage/components/ProfilePage.tsx:17
 msgid "Profile"
 msgstr "Profil"
@@ -647,7 +647,7 @@ msgstr "Be kell jelentkezned az oldal eléréséhez!"
 msgid "You must confirm your password."
 msgstr "Add meg újra a jelszót."
 
-#: src/components/layouts/header/UserDropdown.tsx:32
+#: src/components/layouts/header/UserDropdown.tsx:33
 msgid "You've successfully logged out!"
 msgstr "Sikeres kijelentkezés."
 
@@ -658,3 +658,7 @@ msgstr "A fiókodat sikeresen létrehoztuk. Most már bejelentkezhetsz az e-mail
 #: src/features/viewEvent/components/Event/Attendance.tsx:58
 msgid "Your reservation"
 msgstr "Foglalásod"
+
+#: src/api/client.ts:55
+msgid "Your session has expired. Please log in again."
+msgstr "A munkameneted lejárt. Kérjük, jelentkezz be újra."

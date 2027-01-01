@@ -28,7 +28,8 @@ export function UserDropdown() {
   async function onLogout() {
     try {
       await logoutUser();
-      queryClient.invalidateQueries({ queryKey: ["event", "events"] });
+      queryClient.invalidateQueries({ queryKey: ["events"] });
+      queryClient.invalidateQueries({ queryKey: ["event"] });
       toast.success(t`You've successfully logged out!`);
     } catch (error: unknown) {
       showUnexpectedErrorToast(error);

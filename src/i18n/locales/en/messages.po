@@ -420,7 +420,7 @@ msgstr "Log in"
 msgid "Log in to reserve"
 msgstr "Log in to reserve"
 
-#: src/components/layouts/header/UserDropdown.tsx:61
+#: src/components/layouts/header/UserDropdown.tsx:62
 msgid "Log out"
 msgstr "Log out"
 
@@ -485,7 +485,7 @@ msgstr "Please wait while we process your request. Do not refresh the page."
 msgid "Previous"
 msgstr "Previous"
 
-#: src/components/layouts/header/UserDropdown.tsx:56
+#: src/components/layouts/header/UserDropdown.tsx:57
 #: src/features/profilePage/components/ProfilePage.tsx:17
 msgid "Profile"
 msgstr "Profile"
@@ -647,7 +647,7 @@ msgstr "You have to log in to access this page!"
 msgid "You must confirm your password."
 msgstr "You must confirm your password."
 
-#: src/components/layouts/header/UserDropdown.tsx:32
+#: src/components/layouts/header/UserDropdown.tsx:33
 msgid "You've successfully logged out!"
 msgstr "You've successfully logged out!"
 
@@ -658,3 +658,7 @@ msgstr "Your account has been created successfully. You can now log in with your
 #: src/features/viewEvent/components/Event/Attendance.tsx:58
 msgid "Your reservation"
 msgstr "Your reservation"
+
+#: src/api/client.ts:55
+msgid "Your session has expired. Please log in again."
+msgstr "Your session has expired. Please log in again."
