@@ -29,7 +29,7 @@ export function EventCard({ event }: Props) {
   const pastEvent = new Date() > event.start;
 
   return (
-    <Link to={`/events/${event.id}`} className="group">
+    <Link to="/events/$eventId" params={{ eventId: String(event.id) }} className="group">
       <Card className="h-full hover:bg-neutral-100 dark:hover:bg-card/60">
         <CardContent className="flex flex-col gap-4">
           <div className="flex items-center gap-2 justify-between">
