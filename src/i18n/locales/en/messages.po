@@ -554,6 +554,10 @@ msgstr "Select date"
 msgid "Select Language"
 msgstr "Select Language"
 
+#: src/features/queryEvents/components/PastEventsCheckbox.tsx:21
+msgid "Show past events"
+msgstr "Show past events"
+
 #: src/features/queryEvents/components/Error.tsx:28
 msgid "Something went wrong while loading events."
 msgstr "Something went wrong while loading events."

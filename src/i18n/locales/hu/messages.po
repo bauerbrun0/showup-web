@@ -554,6 +554,10 @@ msgstr "Dátum megadása"
 msgid "Select Language"
 msgstr "Válassz nyelvet"
 
+#: src/features/queryEvents/components/PastEventsCheckbox.tsx:21
+msgid "Show past events"
+msgstr "Múlt események mutatása"
+
 #: src/features/queryEvents/components/Error.tsx:28
 msgid "Something went wrong while loading events."
 msgstr "Hiba történt az események betöltése közben."
