@@ -32,8 +32,8 @@ export function RegistrationForm() {
       password: "",
       passwordConfirmation: "",
     },
-    onSubmit: async ({ value }) => {
-      await mutation.mutateAsync(value);
+    onSubmit: ({ value }) => {
+      mutation.mutate(value);
     },
   });
 

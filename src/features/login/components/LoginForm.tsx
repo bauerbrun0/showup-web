@@ -29,8 +29,8 @@ export function LoginForm() {
       email: "",
       password: "",
     },
-    onSubmit: async ({ value }) => {
-      await mutation.mutateAsync(value);
+    onSubmit: ({ value }) => {
+      mutation.mutate(value);
     },
   });
 
