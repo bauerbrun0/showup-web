@@ -8,7 +8,7 @@ import type { RegistrationValidationErrors } from "./schemas";
 
 import { registrationValidationErrorSchema, registrationResponseSchema } from "./schemas";
 
-type RegisterParams = {
+export type RegisterParams = {
   email: string;
   firstName: string;
   lastName: string;

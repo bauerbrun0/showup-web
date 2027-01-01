@@ -38,7 +38,7 @@ export function SearchField() {
       <Field>
         <ButtonGroup>
           <Input
-            id="input-button-group"
+            id="search-input"
             placeholder={t`Search events...`}
             value={search}
             onChange={(e) => setSearch(e.target.value)}

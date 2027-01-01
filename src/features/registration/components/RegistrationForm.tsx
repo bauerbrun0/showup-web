@@ -1,43 +1,45 @@
 import { useLingui } from "@lingui/react/macro";
 import { Trans } from "@lingui/react/macro";
+import { useForm } from "@tanstack/react-form";
 import { useMutation } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
 import { toast } from "sonner";
 
 import type { User } from "@/api/schemas/user";
 
+import { FieldErrors } from "@/components/FieldErrors";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
+import { setFormErrors } from "@/lib/form";
 import { showUnexpectedErrorToast } from "@/lib/toast";
 
-import type { RegistrationValidationErrors } from "../schemas";
+import type { RegisterParams } from "../request";
 
 import { getRegistrationValidationErrors, register } from "../request";
 
 export function RegistrationForm() {
-  const { i18n, t } = useLingui();
+  const { t } = useLingui();
   const navigate = useNavigate();
 
-  const [email, setEmail] = useState("");
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
-  const [password, setPassword] = useState("");
-  const [passwordConfirmation, setPasswordConfirmation] = useState("");
-
-  const [validationErrors, setValidationErrors] = useState<RegistrationValidationErrors>({});
-  const passwordConfirmationError =
-    validationErrors.password?.includes("password_confirmed") ?? false;
-  const onlyPasswordConfirmationError =
-    passwordConfirmationError && validationErrors.password?.length === 1;
+  const form = useForm({
+    defaultValues: {
+      email: "",
+      firstName: "",
+      lastName: "",
+      password: "",
+      passwordConfirmation: "",
+    },
+    onSubmit: async ({ value }) => {
+      await mutation.mutateAsync(value);
+    },
+  });
 
   const mutation = useMutation({
-    mutationFn: async () => {
-      clearValidationErrors();
-      return await register({ email, firstName, lastName, password, passwordConfirmation });
+    mutationFn: async (params: RegisterParams) => {
+      return await register(params);
     },
     onSuccess: (user: User) => {
       toast.success(t`Welcome, ${user.firstName}!`, {
@@ -47,17 +49,26 @@ export function RegistrationForm() {
     },
     onError: (error: Error) => {
       const validationErrors = getRegistrationValidationErrors(error);
-      if (validationErrors) {
-        setValidationErrors(validationErrors);
+      if (!validationErrors) {
+        showUnexpectedErrorToast(error);
         return;
       }
-      showUnexpectedErrorToast(error);
+
+      const passwordErrors = validationErrors.password ?? [];
+      const passwordConfirmationError = passwordErrors.includes("password_confirmed");
+
+      if (!passwordConfirmationError) {
+        setFormErrors(form, validationErrors);
+        return;
+      }
+
+      setFormErrors(form, {
+        ...validationErrors,
+        password: validationErrors.password?.filter((e) => e !== "password_confirmed"),
+        passwordConfirmation: ["password_confirmed"],
+      });
     },
   });
-
-  function clearValidationErrors() {
-    setValidationErrors({});
-  }
 
   return (
     <Card className="w-full max-w-md">
@@ -72,102 +83,109 @@ export function RegistrationForm() {
           noValidate
           onSubmit={(e) => {
             e.preventDefault();
-            mutation.mutate();
+            e.stopPropagation();
+            form.handleSubmit();
           }}
         >
           <FieldGroup>
-            <Field data-invalid={!!validationErrors.email}>
-              <FieldLabel htmlFor="email">
-                <Trans>Email</Trans>
-              </FieldLabel>
-              <Input
-                id="email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                aria-invalid={!!validationErrors.email}
-              />
-              {validationErrors.email && (
-                <FieldDescription>
-                  {validationErrors.email.map((error) => i18n.t(error)).join(" ")}
-                </FieldDescription>
+            <form.Field
+              name="email"
+              children={(field) => (
+                <Field data-invalid={!field.state.meta.isValid}>
+                  <FieldLabel htmlFor={field.name}>
+                    <Trans>Email</Trans>
+                  </FieldLabel>
+                  <Input
+                    id={field.name}
+                    type="email"
+                    value={field.state.value}
+                    onChange={(e) => field.handleChange(e.target.value)}
+                    aria-invalid={!field.state.meta.isValid}
+                  />
+                  <FieldErrors field={field} />
+                </Field>
               )}
-            </Field>
+            />
             <div className="flex gap-3">
-              <Field data-invalid={!!validationErrors.firstName}>
-                <FieldLabel htmlFor="firstName">
-                  <Trans>First name</Trans>
-                </FieldLabel>
-                <Input
-                  id="firstName"
-                  value={firstName}
-                  onChange={(e) => setFirstName(e.target.value)}
-                  aria-invalid={!!validationErrors.firstName}
-                />
-                {validationErrors.firstName && (
-                  <FieldDescription>
-                    {validationErrors.firstName.map((error) => i18n.t(error)).join(" ")}
-                  </FieldDescription>
+              <form.Field
+                name="firstName"
+                children={(field) => (
+                  <Field data-invalid={!field.state.meta.isValid}>
+                    <FieldLabel htmlFor={field.name}>
+                      <Trans>First name</Trans>
+                    </FieldLabel>
+                    <Input
+                      id={field.name}
+                      value={field.state.value}
+                      onChange={(e) => field.handleChange(e.target.value)}
+                      aria-invalid={!field.state.meta.isValid}
+                    />
+                    <FieldErrors field={field} />
+                  </Field>
                 )}
-              </Field>
-              <Field data-invalid={!!validationErrors.lastName}>
-                <FieldLabel htmlFor="lastName">
-                  <Trans>Last name</Trans>
-                </FieldLabel>
-                <Input
-                  id="lastName"
-                  value={lastName}
-                  onChange={(e) => setLastName(e.target.value)}
-                  aria-invalid={!!validationErrors.lastName}
-                />
-                {validationErrors.lastName && (
-                  <FieldDescription>
-                    {validationErrors.lastName.map((error) => i18n.t(error)).join(" ")}
-                  </FieldDescription>
+              />
+              <form.Field
+                name="lastName"
+                children={(field) => (
+                  <Field data-invalid={!field.state.meta.isValid}>
+                    <FieldLabel htmlFor={field.name}>
+                      <Trans>Last name</Trans>
+                    </FieldLabel>
+                    <Input
+                      id={field.name}
+                      value={field.state.value}
+                      onChange={(e) => field.handleChange(e.target.value)}
+                      aria-invalid={!field.state.meta.isValid}
+                    />
+                    <FieldErrors field={field} />
+                  </Field>
                 )}
-              </Field>
+              />
             </div>
-            <Field data-invalid={!!validationErrors.password && !onlyPasswordConfirmationError}>
-              <FieldLabel htmlFor="password">
-                <Trans>Password</Trans>
-              </FieldLabel>
-              <Input
-                id="password"
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                aria-invalid={!!validationErrors.password && !onlyPasswordConfirmationError}
-              />
-              {validationErrors.password && !onlyPasswordConfirmationError && (
-                <FieldDescription>
-                  {validationErrors.password
-                    .filter((error) => error !== "password_confirmed")
-                    .map((error) => i18n.t(error))
-                    .join(" ")}
-                </FieldDescription>
+            <form.Field
+              name="password"
+              children={(field) => (
+                <Field data-invalid={!field.state.meta.isValid}>
+                  <FieldLabel htmlFor={field.name}>
+                    <Trans>Password</Trans>
+                  </FieldLabel>
+                  <Input
+                    id={field.name}
+                    type="password"
+                    value={field.state.value}
+                    onChange={(e) => field.handleChange(e.target.value)}
+                    aria-invalid={!field.state.meta.isValid}
+                  />
+                  <FieldErrors field={field} />
+                </Field>
               )}
-            </Field>
-            <Field data-invalid={passwordConfirmationError}>
-              <FieldLabel htmlFor="passwordConfirmation">
-                <Trans>Confirm password</Trans>
-              </FieldLabel>
-              <Input
-                id="passwordConfirmation"
-                type="password"
-                value={passwordConfirmation}
-                onChange={(e) => setPasswordConfirmation(e.target.value)}
-                aria-invalid={passwordConfirmationError}
-              />
-              {passwordConfirmationError && (
-                <FieldDescription>
-                  {passwordConfirmation === "" ? (
-                    <Trans>You must confirm your password.</Trans>
-                  ) : (
-                    <Trans>Passwords do not match.</Trans>
+            />
+            <form.Field
+              name="passwordConfirmation"
+              children={(field) => (
+                <Field data-invalid={!field.state.meta.isValid}>
+                  <FieldLabel htmlFor={field.name}>
+                    <Trans>Confirm password</Trans>
+                  </FieldLabel>
+                  <Input
+                    id={field.name}
+                    type="password"
+                    value={field.state.value}
+                    onChange={(e) => field.handleChange(e.target.value)}
+                    aria-invalid={!field.state.meta.isValid}
+                  />
+                  {field.state.meta.isTouched && !field.state.meta.isValid && (
+                    <FieldDescription>
+                      {form.state.values.passwordConfirmation === "" ? (
+                        <Trans>You must confirm your password.</Trans>
+                      ) : (
+                        <Trans>Passwords do not match.</Trans>
+                      )}
+                    </FieldDescription>
                   )}
-                </FieldDescription>
+                </Field>
               )}
-            </Field>
+            />
             <Field>
               <Button type="submit" disabled={mutation.isPending}>
                 <Trans>Register</Trans>
