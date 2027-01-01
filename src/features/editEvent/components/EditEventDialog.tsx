@@ -59,18 +59,14 @@ export function EditEventDialog({ event }: Props) {
       start: event.start,
       end: event.end,
     } as EditEventFormValues,
-    onSubmit: async ({ value, formApi: { getFieldMeta, reset } }) => {
-      const updatedEvent = await mutation.mutateAsync({
+    onSubmit: ({ value, formApi: { getFieldMeta } }) => {
+      mutation.mutate({
         title: getFieldMeta("title")?.isDirty ? value.title : undefined,
         location: getFieldMeta("location")?.isDirty ? value.location : undefined,
         description: getFieldMeta("description")?.isDirty ? value.description : undefined,
         capacity: getFieldMeta("capacity")?.isDirty ? value.capacity || null : undefined,
         start: getFieldMeta("start")?.isDirty ? value.start || null : undefined,
         end: getFieldMeta("end")?.isDirty ? value.end || null : undefined,
-      });
-      reset({
-        ...updatedEvent,
-        capacity: updatedEvent.capacity ?? 0,
       });
     },
   });
@@ -82,6 +78,10 @@ export function EditEventDialog({ event }: Props) {
     onSuccess: (updatedEvent: Event) => {
       queryClient.setQueryData(["event", event.id], updatedEvent);
       setOpen(false);
+      form.reset({
+        ...updatedEvent,
+        capacity: updatedEvent.capacity ?? 0,
+      });
       toast.success(t`Event ${updatedEvent.title} edited!`);
     },
     onError: (error: Error) => {

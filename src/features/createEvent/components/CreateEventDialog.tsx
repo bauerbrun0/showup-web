@@ -60,14 +60,13 @@ export function CreateEventDialog() {
       start: undefined,
       end: undefined,
     } as CreateEventFormValues,
-    onSubmit: async ({ value, formApi: { reset } }) => {
-      await mutation.mutateAsync({
+    onSubmit: ({ value }) => {
+      mutation.mutate({
         ...value,
         capacity: value.capacity || null,
         start: value.start || null,
         end: value.end || null,
       });
-      reset();
     },
   });
 
@@ -81,8 +80,8 @@ export function CreateEventDialog() {
       } else {
         queryClient.invalidateQueries({ queryKey: ["events"] });
       }
-
       setOpen(false);
+      form.reset();
       toast.success(t`Event ${newEvent.title} created!`);
     },
     onError: (error: Error) => {
