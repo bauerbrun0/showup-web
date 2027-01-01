@@ -57,7 +57,7 @@ msgstr "Admin"
 msgid "Administration"
 msgstr "Administration"
 
-#: src/features/registration/components/RegistrationForm.tsx:171
+#: src/features/registration/components/RegistrationForm.tsx:196
 msgid "Already have an account?"
 msgstr "Already have an account?"
 
@@ -77,7 +77,7 @@ msgid "An unexpected error occured."
 msgstr "An unexpected error occured."
 
 #. placeholder {0}: event.title
-#: src/features/deleteEvent/components/DeleteEventDialog.tsx:66
+#: src/features/deleteEvent/components/DeleteEventDialog.tsx:64
 msgid "Are you sure you want to delete event {0}? This action cannot be undone."
 msgstr "Are you sure you want to delete event {0}? This action cannot be undone."
 
@@ -101,8 +101,8 @@ msgid "Bookings"
 msgstr "Bookings"
 
 #: src/features/createEvent/components/CreateEventDialog.tsx:255
-#: src/features/deleteEvent/components/DeleteEventDialog.tsx:75
-#: src/features/editEvent/components/EditEventDialog.tsx:287
+#: src/features/deleteEvent/components/DeleteEventDialog.tsx:73
+#: src/features/editEvent/components/EditEventDialog.tsx:254
 msgid "Cancel"
 msgstr "Cancel"
 
@@ -110,8 +110,8 @@ msgstr "Cancel"
 msgid "Cancel reservation"
 msgstr "Cancel reservation"
 
-#: src/features/createEvent/components/CreateEventDialog.tsx:184
-#: src/features/editEvent/components/EditEventDialog.tsx:216
+#: src/features/createEvent/components/CreateEventDialog.tsx:187
+#: src/features/editEvent/components/EditEventDialog.tsx:187
 msgid "Capacity"
 msgstr "Capacity"
 
@@ -130,16 +130,16 @@ msgstr "Capacity is required."
 msgid "capacity_integer"
 msgstr "Capacity must be a number."
 
-#: src/features/registration/components/RegistrationForm.tsx:149
+#: src/features/registration/components/RegistrationForm.tsx:168
 msgid "Confirm password"
 msgstr "Confirm password"
 
-#: src/features/createEvent/components/CreateEventDialog.tsx:126
+#: src/features/createEvent/components/CreateEventDialog.tsx:123
 msgid "Create a new event by filling in the event details below. Click Save when you're done."
 msgstr "Create a new event by filling in the event details below. Click Save when you're done."
 
-#: src/features/createEvent/components/CreateEventDialog.tsx:116
-#: src/features/createEvent/components/CreateEventDialog.tsx:123
+#: src/features/createEvent/components/CreateEventDialog.tsx:113
+#: src/features/createEvent/components/CreateEventDialog.tsx:120
 msgid "Create event"
 msgstr "Create event"
 
@@ -153,14 +153,14 @@ msgstr "Created"
 msgid "Dark"
 msgstr "Dark"
 
-#: src/features/deleteEvent/components/DeleteEventDialog.tsx:55
-#: src/features/deleteEvent/components/DeleteEventDialog.tsx:63
-#: src/features/deleteEvent/components/DeleteEventDialog.tsx:80
+#: src/features/deleteEvent/components/DeleteEventDialog.tsx:53
+#: src/features/deleteEvent/components/DeleteEventDialog.tsx:61
+#: src/features/deleteEvent/components/DeleteEventDialog.tsx:82
 msgid "Delete event"
 msgstr "Delete event"
 
-#: src/features/createEvent/components/CreateEventDialog.tsx:167
-#: src/features/editEvent/components/EditEventDialog.tsx:199
+#: src/features/createEvent/components/CreateEventDialog.tsx:169
+#: src/features/editEvent/components/EditEventDialog.tsx:169
 msgid "Description"
 msgstr "Description"
 
@@ -188,26 +188,26 @@ msgstr "Description must not exceed 5000 characters."
 msgid "Details"
 msgstr "Details"
 
-#: src/features/login/components/LoginForm.tsx:117
+#: src/features/login/components/LoginForm.tsx:127
 msgid "Don't have an account?"
 msgstr "Don't have an account?"
 
-#: src/features/editEvent/components/EditEventDialog.tsx:302
+#: src/features/editEvent/components/EditEventDialog.tsx:276
 msgid "Edit at least one field."
 msgstr "Edit at least one field."
 
-#: src/features/editEvent/components/EditEventDialog.tsx:148
-#: src/features/editEvent/components/EditEventDialog.tsx:156
+#: src/features/editEvent/components/EditEventDialog.tsx:113
+#: src/features/editEvent/components/EditEventDialog.tsx:121
 msgid "Edit event"
 msgstr "Edit event"
 
-#: src/features/editEvent/components/EditEventDialog.tsx:159
+#: src/features/editEvent/components/EditEventDialog.tsx:124
 msgid "Edit the event by filling in the event details below. Click Save when you're done."
 msgstr "Edit the event by filling in the event details below. Click Save when you're done."
 
-#: src/features/login/components/LoginForm.tsx:75
+#: src/features/login/components/LoginForm.tsx:85
 #: src/features/profilePage/components/PersonalInformationCard.tsx:29
-#: src/features/registration/components/RegistrationForm.tsx:78
+#: src/features/registration/components/RegistrationForm.tsx:96
 msgid "Email"
 msgstr "Email"
 
@@ -226,8 +226,8 @@ msgstr "Email is required."
 msgid "email_invalid"
 msgstr "Email must be a valid email address."
 
-#: src/features/createEvent/components/CreateEventDialog.tsx:233
-#: src/features/editEvent/components/EditEventDialog.tsx:265
+#: src/features/createEvent/components/CreateEventDialog.tsx:237
+#: src/features/editEvent/components/EditEventDialog.tsx:236
 #: src/features/viewEvent/components/Event/DateCards.tsx:28
 msgid "End"
 msgstr "End"
@@ -242,8 +242,8 @@ msgstr "End is required."
 msgid "end_date"
 msgstr "End must be a date."
 
-#: src/features/createEvent/components/CreateEventDialog.tsx:202
-#: src/features/editEvent/components/EditEventDialog.tsx:234
+#: src/features/createEvent/components/CreateEventDialog.tsx:205
+#: src/features/editEvent/components/EditEventDialog.tsx:205
 msgid "Enter 0 or leave it empty for unlimited spots."
 msgstr "Enter 0 or leave it empty for unlimited spots."
 
@@ -251,21 +251,21 @@ msgstr "Enter 0 or leave it empty for unlimited spots."
 msgid "Enter at least 2 characters."
 msgstr "Enter at least 2 characters."
 
-#: src/features/login/components/LoginForm.tsx:61
+#: src/features/login/components/LoginForm.tsx:67
 msgid "Enter your email and password below to login to your account"
 msgstr "Enter your email and password below to login to your account"
 
-#. placeholder {0}: event.title
-#: src/features/createEvent/components/CreateEventDialog.tsx:89
+#. placeholder {0}: newEvent.title
+#: src/features/createEvent/components/CreateEventDialog.tsx:86
 msgid "Event {0} created!"
 msgstr "Event {0} created!"
 
 #. placeholder {0}: updatedEvent.title
-#: src/features/editEvent/components/EditEventDialog.tsx:116
+#: src/features/editEvent/components/EditEventDialog.tsx:85
 msgid "Event {0} edited!"
 msgstr "Event {0} edited!"
 
-#: src/features/deleteEvent/components/DeleteEventDialog.tsx:39
+#: src/features/deleteEvent/components/DeleteEventDialog.tsx:38
 msgid "Event deleted successfully."
 msgstr "Event deleted successfully."
 
@@ -279,7 +279,7 @@ msgid "Event full"
 msgstr "Event full"
 
 #: src/features/createEvent/components/CreateEventDialog.tsx:135
-#: src/features/editEvent/components/EditEventDialog.tsx:167
+#: src/features/editEvent/components/EditEventDialog.tsx:135
 msgid "Event name"
 msgstr "Event name"
 
@@ -314,7 +314,7 @@ msgid "First"
 msgstr "First"
 
 #: src/features/profilePage/components/PersonalInformationCard.tsx:27
-#: src/features/registration/components/RegistrationForm.tsx:96
+#: src/features/registration/components/RegistrationForm.tsx:115
 msgid "First name"
 msgstr "First name"
 
@@ -348,7 +348,7 @@ msgid "Last"
 msgstr "Last"
 
 #: src/features/profilePage/components/PersonalInformationCard.tsx:28
-#: src/features/registration/components/RegistrationForm.tsx:112
+#: src/features/registration/components/RegistrationForm.tsx:132
 msgid "Last name"
 msgstr "Last name"
 
@@ -384,8 +384,8 @@ msgstr "Light"
 msgid "Loading the event"
 msgstr "Loading the event"
 
-#: src/features/createEvent/components/CreateEventDialog.tsx:151
-#: src/features/editEvent/components/EditEventDialog.tsx:183
+#: src/features/createEvent/components/CreateEventDialog.tsx:152
+#: src/features/editEvent/components/EditEventDialog.tsx:152
 msgid "Location"
 msgstr "Location"
 
@@ -410,9 +410,9 @@ msgid "location_max_255"
 msgstr "Location must not exceed 255 characters."
 
 #: src/components/layouts/header/Header.tsx:57
-#: src/features/login/components/LoginForm.tsx:59
-#: src/features/login/components/LoginForm.tsx:114
-#: src/features/registration/components/RegistrationForm.tsx:173
+#: src/features/login/components/LoginForm.tsx:65
+#: src/features/login/components/LoginForm.tsx:123
+#: src/features/registration/components/RegistrationForm.tsx:198
 msgid "Log in"
 msgstr "Log in"
 
@@ -440,8 +440,8 @@ msgstr "No events match your search. Try different keywords."
 msgid "Organizer"
 msgstr "Organizer"
 
-#: src/features/login/components/LoginForm.tsx:92
-#: src/features/registration/components/RegistrationForm.tsx:129
+#: src/features/login/components/LoginForm.tsx:103
+#: src/features/registration/components/RegistrationForm.tsx:150
 msgid "Password"
 msgstr "Password"
 
@@ -465,7 +465,7 @@ msgstr "Password must be text."
 msgid "password_max_128"
 msgstr "Password must not exceed 128 characters."
 
-#: src/features/registration/components/RegistrationForm.tsx:161
+#: src/features/registration/components/RegistrationForm.tsx:182
 msgid "Passwords do not match."
 msgstr "Passwords do not match."
 
@@ -491,19 +491,19 @@ msgid "Profile"
 msgstr "Profile"
 
 #: src/components/layouts/header/Header.tsx:64
-#: src/features/registration/components/RegistrationForm.tsx:167
+#: src/features/registration/components/RegistrationForm.tsx:191
 msgid "Register"
 msgstr "Register"
 
-#: src/features/registration/components/RegistrationForm.tsx:64
+#: src/features/registration/components/RegistrationForm.tsx:78
 msgid "Register a new user by entering your data below"
 msgstr "Register a new user by entering your data below"
 
-#: src/features/login/components/LoginForm.tsx:119
+#: src/features/login/components/LoginForm.tsx:129
 msgid "Register here"
 msgstr "Register here"
 
-#: src/features/registration/components/RegistrationForm.tsx:62
+#: src/features/registration/components/RegistrationForm.tsx:76
 msgid "Registration"
 msgstr "Registration"
 
@@ -526,7 +526,7 @@ msgid "Role"
 msgstr "Role"
 
 #: src/features/createEvent/components/CreateEventDialog.tsx:260
-#: src/features/editEvent/components/EditEventDialog.tsx:295
+#: src/features/editEvent/components/EditEventDialog.tsx:269
 msgid "Save"
 msgstr "Save"
 
@@ -546,7 +546,7 @@ msgstr "See your account information below."
 msgid "See your personal details below."
 msgstr "See your personal details below."
 
-#: src/components/DateTimePicker.tsx:37
+#: src/components/DateTimePicker.tsx:59
 msgid "Select date"
 msgstr "Select date"
 
@@ -566,8 +566,8 @@ msgstr "Something went wrong while loading the event."
 msgid "Something went wrong while loading this page. Please try again later or return to the homepage."
 msgstr "Something went wrong while loading this page. Please try again later or return to the homepage."
 
-#: src/features/createEvent/components/CreateEventDialog.tsx:215
-#: src/features/editEvent/components/EditEventDialog.tsx:247
+#: src/features/createEvent/components/CreateEventDialog.tsx:220
+#: src/features/editEvent/components/EditEventDialog.tsx:219
 #: src/features/queryEvents/components/SortSelect.tsx:28
 #: src/features/viewEvent/components/Event/DateCards.tsx:19
 msgid "Start"
@@ -626,7 +626,7 @@ msgid "User"
 msgstr "User"
 
 #. placeholder {0}: user.firstName
-#: src/features/login/components/LoginForm.tsx:38
+#: src/features/login/components/LoginForm.tsx:43
 msgid "Welcome back, {0}!"
 msgstr "Welcome back, {0}!"
 
@@ -635,7 +635,7 @@ msgstr "Welcome back, {0}!"
 msgid "Welcome, {0}!"
 msgstr "Welcome, {0}!"
 
-#: src/features/login/components/LoginForm.tsx:108
+#: src/features/login/components/LoginForm.tsx:115
 msgid "Wrong credentials."
 msgstr "Wrong credentials."
 
@@ -643,7 +643,7 @@ msgstr "Wrong credentials."
 msgid "You have to log in to access this page!"
 msgstr "You have to log in to access this page!"
 
-#: src/features/registration/components/RegistrationForm.tsx:160
+#: src/features/registration/components/RegistrationForm.tsx:180
 msgid "You must confirm your password."
 msgstr "You must confirm your password."
 
